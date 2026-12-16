@@ -6,18 +6,17 @@
 
 Ayaulym Serikova and Gulnar Khabibullayeva · [Shared repository](https://github.com/ayaulymserikova13-coder/digital-navigation-method-route-memory)
 
-The revised field experiment used a new convenience sample of 50 volunteers aged 18–21, recruited through acquaintances and university contacts. All reported an unfamiliar route and agreed to participate and to publication of de-identified results. A randomly shuffled list assigned 25 participants to each navigation condition. The shuffle procedure beyond this description and allocation concealment are undocumented. The seed in the configuration applies only to analysis.
-
-The earlier Task 3–4 pilot involved 20 different people, five direction items and ten photographs. Its data stay separate. Both the cohort and the instrument changed, so any difference between studies cannot be attributed to sample size alone.
+The field experiment used a convenience sample of 50 volunteers aged 18–21, recruited through acquaintances and university contacts. All reported an unfamiliar route and agreed to participate and to publication of de-identified results. The course instructor confirmed that the class project did not require separate ethics committee review. This statement records the instructor’s guidance and does not claim a formal institutional determination. A randomly shuffled list assigned 25 participants to each navigation condition. The shuffle procedure beyond this description and allocation concealment are undocumented. The seed in the configuration applies only to analysis.
 
 ## 2. Protocol
 
-1. Both groups used 2GIS for one traversal of the same unfamiliar pedestrian route, approximately 985 m off campus in the Auezov District of Almaty. It included seven decision points, one requiring a straight continuation.
+1. Both groups used 2GIS for one traversal of the same unfamiliar pedestrian route, approximately 985 m long, in the Auezov District of Almaty, off campus. It included seven decision points, one requiring a straight continuation.
 2. Group A (TBT, active baseline) followed turn-by-turn guidance during the walk. Group B (MAP) studied the route map for up to three minutes, could finish earlier and then walked without phone navigation.
-3. No route deviations were observed. Walking times were unmeasured. Participants rested for two minutes without a set task. Brief conversation was possible.
-4. Participants had received no advance warning of the memory test. They answered direction and landmark items. The export lists D before L. Column order alone cannot establish test sequence or photograph presentation order.
+3. Researchers gave no navigation hints or directions. They observed no deviations and did not record walking times. At the destination, participants stood for two minutes without an assigned task.
+4. Participants received no advance warning of the test. All answered the seven direction questions first. All then viewed the twelve landmark photographs in the same sequence. The authors selected the objects for visual prominence, location and distinctive features.
+5. The scoring script checked all 19 answers per person against the same key in both groups. The order, selection criteria, lack of hints and standing interval are based on the authors’ account of the field procedure.
 
-Previewing could encourage deliberate encoding even without advance warning. Format, timing and access during walking varied together. The comparison concerns the two complete procedures. Individual study durations, verbatim navigation prompts, interventions, photograph selection, scoring blinding and gender distributions cannot be established from the records.
+The direction questions could have cued landmark memories. Previewing could encourage deliberate learning. The study compares two complete procedures that differ in timing, format and access. The records do not establish individual preview durations, verbatim app prompts, gender distribution or whether scorers were blinded.
 
 ## 3. Questions, variables and measurement
 
@@ -48,7 +47,7 @@ Each memory item earns one point for matching the Russian key. For directions, u
 
 ## 4. Comparisons and quality controls
 
-For each experimental question the contrast is mean MAP accuracy minus mean TBT accuracy in pp. The expectation is MAP > TBT. The revised analysis is exploratory, with two-sided primary tests in one Holm family of two and directional checks only as sensitivity analyses. RQ1 is descriptive. The pilot adopted one-sided tests after seeing its data.
+For each experimental question the contrast is mean MAP accuracy minus mean TBT accuracy in pp. The expectation is MAP > TBT. The revised analysis is exploratory, with two-sided primary tests in one Holm family of two and directional checks only as sensitivity analyses. RQ1 is descriptive. The response to R3 M1 in the [review letter](../Response_Letter.md) explains when the directional analysis was chosen.
 
 | Check | Required for the revised import |
 |---|---|

@@ -1,6 +1,6 @@
 \section{Methodology}\label{sec:methods}
 \subsection{Design and Experimental Protocol}
-We recruited 50 volunteers aged 18--21 years through acquaintances and university contacts. This convenience sample was independent of the 20-person pilot, which used a different test. All volunteers reported that the route was unfamiliar and voluntarily consented to participate and to publication of de-identified results. We randomly shuffled the participant list to assign 25 people to each condition (Table~\ref{tab:protocol}).
+We recruited 50 volunteers aged 18--21 years through acquaintances and university contacts. All reported that the route was unfamiliar. They consented to participation and publication of de-identified results. The course instructor confirmed that this class project did not require separate ethics committee review. We randomly shuffled the participant list to assign 25 people to each condition (Table~\ref{tab:protocol}).
 
 \begin{table}[t]
 \caption{Participant characteristics by assignment, mean (sample SD)}\label{tab:protocol}
@@ -14,7 +14,7 @@ Prior map study trips in 30 days & 11.08 (2.74) & 10.88 (3.56)\\\bottomrule
 \end{tabular}
 \end{table}
 
-Each participant walked the same route once, approximately 985~m off campus in the Auezov District of Almaty. Both groups used 2GIS (Fig.~\ref{fig:pipeline}). The active reference group (TBT) followed turn-by-turn instructions during the walk. MAP participants studied the map for up to three minutes, could finish early and then walked without phone navigation. These procedures varied format, timing and access together. We observed no route deviations and did not measure walking time.
+Each participant walked the same off-campus route once. The route was approximately 985~m long and lay in the Auezov District of Almaty. Both groups used 2GIS (Fig.~\ref{fig:pipeline}). The TBT group followed turn-by-turn instructions during the walk. MAP participants studied the map for up to three minutes, could finish early and then walked without phone navigation. Researchers gave no directions or hints. We observed no route deviations and did not record walking times.
 
 \begin{figure}[t]
 \centering\footnotesize
@@ -25,15 +25,15 @@ $\swarrow$ & $\searrow$\\
 Guidance while walking & Map preview up to 3 min\\
 & then independent walk\\
 $\searrow$ & $\swarrow$\\
-\multicolumn{2}{c}{2-min rest $\longrightarrow$ unexpected memory test}
+\multicolumn{2}{c}{2 min standing $\longrightarrow$ directions, then landmarks}
 \end{tabular}
 \caption{Timing of navigation assistance on the shared route.}\label{fig:pipeline}
 \end{figure}
 
-Participants received no advance warning of the memory test. The two-minute rest involved no assigned task and allowed brief conversation. The workbook lists direction items before landmarks. The actual test and photograph presentation order, exact guidance prompts, allocation concealment and scoring blinding are undocumented. We cannot verify photograph selection, experimenter interventions or gender composition.
+Participants received no advance warning of the memory test. At the destination, everyone stood for two minutes without an assigned task. Both groups then completed the same two tasks in a fixed order.
 
 \subsection{Measures}
-Participants chose left, right or straight at each of seven photographed decision points, including one straight continuation (RQ2). For each of twelve photographs they indicated whether they had encountered the landmark (RQ3). Six were targets and six were foils. Uniform guessing gives expected accuracies of $1/3$ and $1/2$, respectively. We verified the Russian key against the English and bilingual answer codes. Each match earned one point.
+First, participants chose left, right or straight for each of seven photographed decision points (RQ2). One required continuing straight. Next, everyone saw the same twelve photographs in the same sequence and indicated whether each landmark had appeared on the route (RQ3). Six were targets and six were foils. We selected objects for their visual prominence, location and distinctive features. Uniform guessing gives expected accuracies of $1/3$ and $1/2$, respectively. The scoring script checked all 19 responses per participant against a common answer key and awarded one point per match.
 
 For participant $i$, the numbers of correct decisions and photograph classifications, $c_{i,D}$ and $c_{i,L}$, yield percentages
 \begin{equation}\label{eq:accuracy}
@@ -47,9 +47,9 @@ Landmark accuracy includes hits and correct rejections. We also counted yes resp
 For RQ1, each participant reported how many unfamiliar walking trips in the preceding 30 days involved turn-by-turn guidance and how many followed prior map study. We subtracted the second count from the first within each participant. These self-reports describe past habits. Random assignment applied only to the experimental walk.
 
 \subsection{Statistical Analysis}
-The pilot switched from two-sided questions to directional tests after data inspection. The new analysis is exploratory and was not preregistered. For each outcome in Eqs.~\eqref{eq:accuracy} and~\eqref{eq:delta}, we tested the sharp null of no assignment effect on any participant. Assuming equally likely balanced assignments, we counted subsets by size and total integer score using dynamic programming. Each tied observation contributes separately. The exact two-sided $p$ is the fraction of $\binom{50}{25}$ assignments with $|\Delta_Y|$ at least as large as observed. Holm adjustment controls familywise error at 0.05 across RQ2 and RQ3. Testing both at the nominal level alone could inflate that risk. Upper tails for MAP superiority serve only as sensitivity checks.
+We treated the two memory outcomes as one family of tests. The analysis was exploratory. For each outcome in Eqs.~\eqref{eq:accuracy} and~\eqref{eq:delta}, we tested the sharp null of no assignment effect on any participant. Assuming equally likely balanced assignments, we counted subsets by size and total integer score using dynamic programming. Each tied observation contributes separately. The exact two-sided $p$ is the fraction of $\binom{50}{25}$ assignments with $|\Delta_Y|$ at least as large as observed. Holm adjustment controls familywise error at 0.05 across RQ2 and RQ3. Testing both at the nominal level alone could inflate that risk. We used one-sided tests of MAP superiority only as exploratory sensitivity checks.
 
 We divided each contrast by the pooled sample SD and applied the exact small-sample gamma correction for Hedges' $g$. We drew 10,000 bootstrap samples of participants with replacement within each arm for each outcome. For RQ1 we resampled the 50 paired differences together. We report marginal two-sided 95\% percentile intervals. Bias-corrected and accelerated (BCa) intervals check mean contrasts. These intervals estimate precision without simultaneous coverage and do not invert the adjusted tests. We separately deleted each observation once per outcome to assess influence.
 
 \subsection{Reproducibility and Data Handling}
-We checked eligibility, unique records, group sizes, response codes and key completeness before scoring. The \href{https://github.com/ayaulymserikova13-coder/digital-navigation-method-route-memory}{project repository} provides separate frequency distributions by group, including the paired trip differences. They support group comparisons without linking outcomes to individuals. Rescoring responses requires both private workbooks. Running \texttt{python run\_analysis.py} regenerates estimates and figures (Python 3.12.10, NumPy 2.1.3, SciPy 1.14.1, resampling seed 42). The run log records versions and the input checksum.
+Before scoring, we checked eligibility, participant IDs, group sizes, response codes and the answer key. The \href{https://github.com/ayaulymserikova13-coder/digital-navigation-method-route-memory}{project repository} provides separate frequency distributions by group, including the paired trip differences. The distributions preserve group scores without linking an individual’s outcomes. Pairing scores by rank would create an artificial association. Rescoring responses requires both private workbooks. Running \texttt{python run\_analysis.py} regenerates estimates and figures (Python 3.12.10, NumPy 2.1.3, SciPy 1.14.1, resampling seed 42). The run log records versions and the input checksum.

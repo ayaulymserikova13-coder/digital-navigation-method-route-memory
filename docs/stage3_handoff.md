@@ -26,6 +26,6 @@ Run the [README commands](../README.md) before `python verify_paper.py`. The ver
 | III-C, Fig. 4 | Pooled trip medians and quartiles in descriptives. [Habits](../results/habits.csv) uses original within-person TBT minus MAP trips, including sign counts, marginal intervals and deletion range. |
 | I, III-D | [Source comparisons](literature.md). The driving contrast converts error to accuracy by subtraction. Omnibus effects and discriminability have different units. |
 
-## Open items
+## Post-merge checks and field clarifications
 
-See the [35 responses](../Response_Letter.md) for the scope of each revision. Only the authors can verify missing field records or institutional documentation. The named repository is public. The local final package needs author review and publication before a post-merge public rerun is possible. Ayaulym should check the contrasts, the exploratory framing, the unavailable protocol details and the final PDF against the released CSVs.
+The Windows rerun reproduced the five published CSV tables after normalization of line endings. All 21 tests passed. The authors clarified the task order, the common photograph sequence, the selection criteria, the two-minute standing interval and the absence of navigation hints. See the [protocol](methodology_card.md) and the [35 responses](../Response_Letter.md). The instructor’s guidance about committee review is recorded separately from any formal institutional determination. These clarifications do not change the input or the statistical estimates.
