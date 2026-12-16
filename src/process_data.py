@@ -1,334 +1,199 @@
-import numpy as np
+"""Score the revised cohort privately or validate its public frequency table."""
+
+import argparse
+import csv
 from pathlib import Path
+
 import pandas as pd
-
-# Project paths
-ROOT = Path(__file__).resolve().parent.parent
-INPUT_FILE = ROOT / "data" / "raw" / "Route_Memory_Google_Forms_Results.xlsx"
-OUTPUT_FILE = ROOT / "data" / "processed" / "participant_scores.csv"
-
-# Load real experiment data
-responses = pd.read_excel(INPUT_FILE, sheet_name="Form Responses")
-answer_key = pd.read_excel(INPUT_FILE, sheet_name="Answer Key")
-
-print("Digital Navigation Route Memory - Data Processing")
-print("Total participants:", len(responses))
-
-
-# Validate raw experiment data
-print("\nRAW DATA VALIDATION")
-
-# Check participant count
-if len(responses) != 20:
-    raise ValueError("Expected 20 participants")
-
-# Check unique participant IDs
-if responses["Participant ID"].isna().any():
-    raise ValueError("Missing participant IDs")
-
-if responses["Participant ID"].duplicated().any():
-    raise ValueError("Duplicate participant IDs")
-
-# Check assigned groups
-group_counts_raw = responses[
-    "Assigned navigation group"
-].value_counts()
-
-if group_counts_raw.to_dict() != {"TBT": 10, "MAP": 10}:
-    raise ValueError(
-        f"Unexpected group distribution: {group_counts_raw.to_dict()}"
-    )
-
-print("Participant IDs: valid")
-print("Group distribution: valid")
-
-
-# Check required columns
-required_columns = [
-    "Participant ID",
-    "Assigned navigation group",
-    "Was this route unfamiliar?",
-    "TBT trips (last 30 days)",
-    "MAP trips (last 30 days)",
-] + [
-    f"D{i} — Direction Recall" for i in range(1, 6)
-] + [
-    f"L{i} — Landmark Recognition" for i in range(1, 11)
-]
-
-missing_columns = [
-    column for column in required_columns
-    if column not in responses.columns
-]
-
-if missing_columns:
-    raise ValueError(f"Missing columns: {missing_columns}")
-
-# Read correct answers from the Answer Key sheet
-key = dict(zip(
-    answer_key.iloc[:, 0].astype(str).str.strip(),
-    answer_key.iloc[:, 1].astype(str).str.strip()
-))
-
-
-# Validate original direction and landmark answers
-direction_options = {"Turn left", "Turn right", "Go straight"}
-landmark_options = {"Yes", "No"}
-
-for i in range(1, 6):
-    column = f"D{i} — Direction Recall"
-
-    if f"D{i}" not in key:
-        raise ValueError(f"Missing answer key for D{i}")
-
-    if key[f"D{i}"] not in direction_options:
-        raise ValueError(f"Invalid answer key for D{i}")
-
-    answers = responses[column].dropna().astype(str).str.strip()
-    invalid = ~answers.isin(direction_options)
-
-    if invalid.any():
-        raise ValueError(f"Invalid answers in {column}")
-
-for i in range(1, 11):
-    column = f"L{i} — Landmark Recognition"
-
-    if f"L{i}" not in key:
-        raise ValueError(f"Missing answer key for L{i}")
-
-    if key[f"L{i}"] not in landmark_options:
-        raise ValueError(f"Invalid answer key for L{i}")
-
-    answers = responses[column].dropna().astype(str).str.strip()
-    invalid = ~answers.isin(landmark_options)
-
-    if invalid.any():
-        raise ValueError(f"Invalid answers in {column}")
-
-print("\nAnswer validation: OK")
-
-
-# Calculate participant-level accuracy
-results = []
-
-for _, participant in responses.iterrows():
-    direction_correct = 0
-    landmark_correct = 0
-
-    for i in range(1, 6):
-        column = f"D{i} — Direction Recall"
-        answer = str(participant[column]).strip()
-        correct_answer = key[f"D{i}"]
-
-        if answer == correct_answer:
-            direction_correct += 1
-
-    for i in range(1, 11):
-        column = f"L{i} — Landmark Recognition"
-        answer = str(participant[column]).strip()
-        correct_answer = key[f"L{i}"]
-
-        if answer == correct_answer:
-            landmark_correct += 1
-
-    results.append({
-        "participant_id": participant["Participant ID"],
-        "group": participant["Assigned navigation group"],
-        "tbt_trips_30d": participant["TBT trips (last 30 days)"],
-        "map_study_trips_30d": participant["MAP trips (last 30 days)"],
-        "direction_correct": direction_correct,
-        "landmark_correct": landmark_correct,
-        "direction_recall_accuracy": direction_correct / 5 * 100,
-        "landmark_recognition_accuracy": landmark_correct / 10 * 100,
-    })
-
-df = pd.DataFrame(results)
-
-# Save processed data
-OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
-df.to_csv(OUTPUT_FILE, index=False)
-
-# Show group-level results
-summary = df.groupby("group")[
-    ["direction_recall_accuracy", "landmark_recognition_accuracy"]
-].mean()
-
-print("\nGroup summary (%):")
-print(summary.round(2))
-
-print("\nProcessed data saved to:")
-print(OUTPUT_FILE)
-
-# Descriptive statistics
-metrics = [
-    "direction_recall_accuracy",
-    "landmark_recognition_accuracy"
-]
-
-statistics = []
-
-for group, group_data in df.groupby("group"):
-    for metric in metrics:
-        values = group_data[metric]
-
-        statistics.append({
-            "group": group,
-            "metric": metric,
-            "n": len(values),
-            "mean": values.mean(),
-            "median": values.median(),
-            "std": values.std(),
-            "p25": values.quantile(0.25),
-            "p75": values.quantile(0.75),
-            "p95": values.quantile(0.95)
-        })
-
-stats_df = pd.DataFrame(statistics)
-
-stats_file = ROOT / "data" / "processed" / "descriptive_statistics.csv"
-stats_df.to_csv(stats_file, index=False)
-
-print("\nDescriptive statistics:")
-print(stats_df.round(2).to_string(index=False))
-
-print("\nStatistics saved to:", stats_file)
-
-
-# Bootstrap 95% confidence intervals
-RANDOM_SEED = 42
-N_BOOTSTRAP = 10000
-
-rng = np.random.default_rng(RANDOM_SEED)
-
-bootstrap_results = []
-
-for group, group_data in df.groupby("group"):
-    for metric in metrics:
-        values = group_data[metric].to_numpy(dtype=float)
-
-        bootstrap_means = []
-
-        for _ in range(N_BOOTSTRAP):
-            sample = rng.choice(
-                values,
-                size=len(values),
-                replace=True
-            )
-            bootstrap_means.append(sample.mean())
-
-        ci_lower = np.percentile(bootstrap_means, 2.5)
-        ci_upper = np.percentile(bootstrap_means, 97.5)
-
-        bootstrap_results.append({
-            "group": group,
-            "metric": metric,
-            "mean": values.mean(),
-            "ci_lower": ci_lower,
-            "ci_upper": ci_upper,
-            "n_bootstrap": N_BOOTSTRAP
-        })
-
-bootstrap_df = pd.DataFrame(bootstrap_results)
-
-bootstrap_file = (
-    ROOT / "data" / "processed" / "bootstrap_ci.csv"
-)
-
-bootstrap_df.to_csv(bootstrap_file, index=False)
-
-print("\nBootstrap 95% Confidence Intervals:")
-print(bootstrap_df.round(2).to_string(index=False))
-
-print("\nBootstrap results saved to:", bootstrap_file)
-
-
-# Bootstrap comparison: MAP minus TBT
-comparison_results = []
-
-for metric in metrics:
-    map_values = df.loc[
-        df["group"] == "MAP", metric
-    ].to_numpy(dtype=float)
-
-    tbt_values = df.loc[
-        df["group"] == "TBT", metric
-    ].to_numpy(dtype=float)
-
-    observed_difference = map_values.mean() - tbt_values.mean()
-
-    bootstrap_differences = []
-
-    for _ in range(N_BOOTSTRAP):
-        map_sample = rng.choice(
-            map_values, size=len(map_values), replace=True
-        )
-        tbt_sample = rng.choice(
-            tbt_values, size=len(tbt_values), replace=True
-        )
-
-        difference = map_sample.mean() - tbt_sample.mean()
-        bootstrap_differences.append(difference)
-
-    ci_lower, ci_upper = np.percentile(
-        bootstrap_differences, [2.5, 97.5]
-    )
-
-    comparison_results.append({
-        "metric": metric,
-        "map_mean": map_values.mean(),
-        "tbt_mean": tbt_values.mean(),
-        "difference_pp": observed_difference,
-        "ci_lower": ci_lower,
-        "ci_upper": ci_upper,
-        "n_map": len(map_values),
-        "n_tbt": len(tbt_values)
-    })
-
-comparison_df = pd.DataFrame(comparison_results)
-
-comparison_file = (
-    ROOT / "data" / "processed" / "group_comparison.csv"
-)
-
-comparison_df.to_csv(comparison_file, index=False)
-
-print("\nMAP vs TBT comparison (percentage points):")
-print(comparison_df.round(2).to_string(index=False))
-
-print("\nComparison saved to:", comparison_file)
-
-
-# Data quality checks
-print("\nDATA QUALITY CHECKS")
-
-# Check participant IDs
-duplicate_ids = df["participant_id"].duplicated().sum()
-print("Duplicate participant IDs:", duplicate_ids)
-
-# Check group sizes
-group_counts = df["group"].value_counts()
-print("\nParticipants per group:")
-print(group_counts.to_string())
-
-# Check missing values in processed data
-missing_values = df.isna().sum().sum()
-print("\nMissing values:", missing_values)
-
-# Check accuracy boundaries
-for metric in metrics:
-    invalid = (~df[metric].between(0, 100)).sum()
-    print(f"Invalid values in {metric}:", invalid)
-
-# Save data quality summary
-quality_df = pd.DataFrame([{
-    "total_participants": len(df),
-    "duplicate_ids": int(duplicate_ids),
-    "missing_values": int(missing_values),
-    "map_participants": int(group_counts.get("MAP", 0)),
-    "tbt_participants": int(group_counts.get("TBT", 0))
-}])
-
-quality_file = ROOT / "data" / "processed" / "data_quality.csv"
-quality_df.to_csv(quality_file, index=False)
-
-print("\nData quality report saved to:", quality_file)
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+PRIVATE = ROOT / "data" / "raw"
+CONFIG = yaml.safe_load((ROOT / "configs" / "config.yaml").read_text(encoding="utf-8"))
+COUNTS = ROOT / CONFIG["data"]["frequencies_path"]
+PROTOCOL = CONFIG["protocol"]
+GROUP_SIZE = CONFIG["experiment"]["participants_per_group"]
+GROUPS = CONFIG["experiment"]["groups"]
+D = [f"D{i}" for i in range(1, PROTOCOL["direction_decision_points"] + 1)]
+L = [f"L{i}" for i in range(1, PROTOCOL["landmark_photos_total"] + 1)]
+TARGETS = PROTOCOL["encountered_landmarks"]
+FOILS = PROTOCOL["new_landmarks"]
+DIRECTIONS = {"Налево", "Направо", "Прямо"}
+RECOGNITION = {"Да", "Нет"}
+FIELDS = ["ID", "Группа", "Age", "Exp", "TBT", "Map", "Согласие*", "Маршрут знаком*"]
+LIMITS = {
+    "Age": CONFIG["experiment"]["age_years"],
+    "Exp": CONFIG["experiment"]["experience_scale"],
+    "TBT": (0, None),
+    "MAP": (0, None),
+    "habit_delta": (None, None),
+    "direction": (0, len(D)),
+    "landmark": (0, len(L)),
+    "hits": (0, TARGETS),
+    "false_alarms": (0, FOILS),
+}
+COLUMNS = ["group", "metric", "value", "n"]
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def integers(values, field):
+    """Reject invalid numbers without echoing private cell contents."""
+    low, high = LIMITS[field]
+    require(not values.map(lambda x: isinstance(x, bool)).any(), f"Invalid {field}")
+    numbers = pd.to_numeric(values, errors="coerce")
+    require(numbers.notna().all() and numbers.mod(1).eq(0).all(), f"Invalid {field}")
+    if low is not None:
+        require(numbers.ge(low).all(), f"Below range for {field}")
+    if high is not None:
+        require(numbers.le(high).all(), f"Above range for {field}")
+    # Excel uses floating-point numbers. Larger counts cannot round-trip reliably.
+    require(numbers.between(-(2**53 - 1), 2**53 - 1).all(), f"Unsafe integer for {field}")
+    return numbers.astype("int64")
+
+
+def validate_key(answers):
+    require(answers.index.is_unique, "Duplicate item in key")
+    require(set(answers.index) == set(D + L), "Incomplete or unexpected key items")
+    for items, allowed in [(D, DIRECTIONS), (L, RECOGNITION)]:
+        require(answers.loc[items].isin(allowed).all(), "Invalid answer in key")
+    require(answers.loc[D].eq("Прямо").sum() == PROTOCOL["straight_decisions"],
+            "Wrong number of straight decisions")
+    require(answers.loc[L].value_counts().to_dict() == {"Да": TARGETS, "Нет": FOILS},
+            "Wrong target or foil count")
+
+
+def score(survey, answers):
+    """Return private participant scores. Only export_counts may publish data."""
+    validate_key(answers)
+    fields = FIELDS + D + L
+    require(survey.columns.is_unique and set(fields) <= set(survey.columns),
+            "Missing or duplicate survey columns")
+    s = survey[fields].copy()
+    require(not (s.isna() | s.eq("")).any().any(), "Missing survey data")
+    s["ID"] = s["ID"].astype(str).str.strip()
+    require(s.ID.ne("").all() and s.ID.is_unique, "Blank or duplicate ID")
+    s["group"] = s["Группа"].astype(str).str.strip().str.upper()
+    require(s.group.value_counts().to_dict() == dict.fromkeys(GROUPS, GROUP_SIZE),
+            "Unexpected groups or allocation")
+    require(s["Согласие*"].eq("Да").all(), "Consent required")
+    require(s["Маршрут знаком*"].eq("Нет").all(), "Route must be unfamiliar")
+    s = s.rename(columns={"Map": "MAP"})
+    for name in ("Age", "Exp", "TBT", "MAP"):
+        s[name] = integers(s[name], name)
+
+    out = s[["ID", "group", "Age", "Exp", "TBT", "MAP"]].copy()
+    for field, items, allowed in [
+        ("direction", D, DIRECTIONS), ("landmark", L, RECOGNITION)
+    ]:
+        for item in items:
+            require(s[item].isin(allowed).all(), f"Invalid response for {item}")
+        out[field] = s[items].eq(answers.loc[items], axis="columns").sum(axis=1)
+        out[field + "_pct"] = 100 * out[field] / len(items)
+    for field, label in [("hits", "Да"), ("false_alarms", "Нет")]:
+        items = [item for item in L if answers[item] == label]
+        out[field] = s[items].eq("Да").sum(axis=1)
+    require(out.landmark.eq(out.hits + FOILS - out.false_alarms).all(),
+            "Recognition scoring mismatch")
+    out["habit_delta"] = out.TBT - out.MAP
+    return out.sort_values("ID").reset_index(drop=True)
+
+
+def read_sheet(path, sheet, header, fields):
+    # Read the header as data so duplicate names cannot be silently suffixed.
+    table = pd.read_excel(path, sheet_name=sheet, skiprows=header - 1,
+                          header=None, dtype=object, keep_default_na=False)
+    require(not table.empty, f"Empty sheet: {sheet}")
+    names = table.iloc[0].tolist()
+    for name in fields:
+        require(names.count(name) == 1, f"Missing or duplicate column: {name}")
+    table.columns = names
+    return table.iloc[1:][fields].copy()
+
+
+def load(responses=PRIVATE / "ответы.xlsx", key=PRIVATE / "answer_key.xlsx"):
+    survey = read_sheet(responses, "Все участники", 1, FIELDS + D + L)
+    key_fields = ["Item ID", "Correct answer (RU)"]
+    items = read_sheet(key, "Answer Key", 4, key_fields)
+    # The workbook also contains a scoring legend beneath the item table.
+    legend = {"", "SCORING / ОЦЕНИВАНИЕ", "Metric", "Direction Recall",
+              "Landmark Recognition"}
+    skip = items["Item ID"].isin(legend) & items["Correct answer (RU)"].eq("")
+    answers = items.loc[~skip].set_index("Item ID")["Correct answer (RU)"]
+    return score(survey, answers)
+
+
+def expand_counts(freq):
+    """Validate bins, then expand each metric independently in a fixed order."""
+    require(list(freq.columns) == COLUMNS, "Unexpected frequency schema")
+    require(set(freq.group) == set(GROUPS), "Unexpected frequency groups")
+    require(not freq.duplicated(COLUMNS[:3]).any(), "Duplicate bin")
+    require(freq.n.between(1, GROUP_SIZE).all() and freq.n.mod(1).eq(0).all(),
+            "Invalid frequency")
+    frames = []
+    for group, rows in freq.groupby("group", sort=True):
+        require(set(rows.metric) == set(LIMITS), "Missing or unexpected metric")
+        data = {}
+        for field, bins in rows.groupby("metric", sort=True):
+            require(bins.n.sum() == GROUP_SIZE, f"Wrong frequency total for {field}")
+            values = integers(bins.value, field)
+            data[field] = values.repeat(bins.n).sort_values().tolist()
+        # Only totals can be checked across distributions. Rows are unrelated.
+        require(sum(data["landmark"]) == sum(data["hits"]) + FOILS * GROUP_SIZE
+                - sum(data["false_alarms"]), "Recognition total mismatch")
+        require(sum(data["habit_delta"]) == sum(data["TBT"]) - sum(data["MAP"]),
+                "Habit total mismatch")
+        frame = pd.DataFrame(data)
+        frame["group"] = group
+        frame["direction_pct"] = 100 * frame.direction / len(D)
+        frame["landmark_pct"] = 100 * frame.landmark / len(L)
+        frames.append(frame)
+    return pd.concat(frames, ignore_index=True)
+
+
+def export_counts(scores, path=COUNTS):
+    """Write only marginal frequencies. Validate before touching existing output."""
+    long = scores.melt(id_vars="group", value_vars=list(LIMITS), var_name="metric")
+    freq = long.groupby(COLUMNS[:3], sort=True).size().reset_index(name="n")
+    expand_counts(freq)
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    freq.to_csv(path, index=False, lineterminator="\n", encoding="utf-8")
+
+
+def read_counts(path=COUNTS):
+    """Return sorted marginal columns. Never interpret a row as one person."""
+    rows = []
+    with Path(path).open(encoding="utf-8", newline="") as stream:
+        reader = csv.reader(stream, strict=True)
+        require(next(reader, None) == COLUMNS, "Unexpected frequency schema")
+        for row in reader:
+            require(len(row) == len(COLUMNS), "Invalid frequency row")
+            group, metric, value, n = row
+            require(value.removeprefix("-").isdecimal() and n.isdecimal(),
+                    "Expected integer value and frequency")
+            rows.append((group, metric, int(value), int(n)))
+    return expand_counts(pd.DataFrame(rows, columns=COLUMNS))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--responses", type=Path, help="Private response workbook")
+    parser.add_argument("--key", type=Path, help="Private answer key workbook")
+    args = parser.parse_args()
+    if (args.responses is None) != (args.key is None):
+        parser.error("Provide both --responses and --key or neither")
+    if args.responses is not None:
+        export_counts(load(args.responses, args.key))
+        print("Private validation passed. Exported aggregate frequencies only.")
+    counts = read_counts()
+    print("Validated", COUNTS.relative_to(ROOT))
+    print(counts.groupby("group")[["direction", "landmark", "hits", "false_alarms"]]
+          .sum().to_string())
+
+
+if __name__ == "__main__":
+    main()

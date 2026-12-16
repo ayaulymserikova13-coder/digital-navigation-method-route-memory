@@ -2,9 +2,13 @@
 *
 !requirements.txt
 !configs/
+configs/*
 !configs/config.yaml
 !src/
+src/*
 !src/benchmark.py
 !data/
+data/*
 !data/sample/
+data/sample/*
 !data/sample/sample_results.csv
