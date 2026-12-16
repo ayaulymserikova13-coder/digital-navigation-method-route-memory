@@ -1,18 +1,20 @@
 \documentclass[conference]{IEEEtran}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{amsmath,amssymb,graphicx,booktabs,hyperref}
+\usepackage{amsmath,amssymb,graphicx,booktabs}
 \usepackage[backend=biber,style=ieee,sorting=none,maxbibnames=3]{biblatex}
+\usepackage[hidelinks]{hyperref}
 \addbibresource{references.bib}
 % Avoid digit grouping in article identifiers while keeping page ranges.
 \DeclareFieldFormat[article]{pages}{\ifnumeral{#1}{Art. no.\addspace #1}{pp.\addspace #1}}
-\hypersetup{hidelinks}
+\DeclareFieldFormat{doi}{\mbox{\mkbibacro{DOI}\addcolon\space\href{https://doi.org/#1}{\nolinkurl{#1}}}}
+\AtBeginBibliography{\raggedright}
 \title{Digital Navigation Method and Route Memory in Young Adults: Turn-by-Turn Guidance versus Prior Map Study}
 \author{\IEEEauthorblockN{Ayaulym Serikova and Gulnar Khabibullayeva}\\\IEEEauthorblockA{Narxoz University, School of Digital Technologies\\Almaty, Kazakhstan}}
 \begin{document}
 \maketitle
 \begin{abstract}
-Fifty adults aged 18--21 walked one unfamiliar route after random assignment to a digital map preview of up to three minutes or turn-by-turn guidance while walking. After a two-minute rest, the preview group scored higher by 13.14 percentage points on direction recall and 12.00 on landmark recognition. Both contrasts passed Holm-adjusted two-sided exact tests. One-sided testing was a post-data choice in an earlier pilot and remains exploratory here. The comparison concerns short-term memory under two complete navigation procedures. It cannot isolate the role of preview time or establish lasting benefits.
+How much of a route do pedestrians remember when they study a map before walking or follow directions along the way? We randomly assigned 50 adults aged 18--21 to preview a digital map for up to three minutes and walk independently or to follow turn-by-turn guidance. After one unfamiliar route and a two-minute rest, the preview group scored higher by 13.14 percentage points on direction recall and 12.00 on landmark recognition. Both differences passed two-sided exact tests with Holm adjustment. One-sided testing was a post-data choice in a separate pilot and remains exploratory here. These short-term differences concern two complete procedures. The study cannot isolate preview time or establish lasting benefits.
 \end{abstract}
 \begin{IEEEkeywords}
 digital navigation, spatial memory, route learning, turn-by-turn guidance, digital maps, landmark recognition

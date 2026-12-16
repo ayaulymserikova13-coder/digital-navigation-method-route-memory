@@ -1,193 +1,90 @@
+# Digital Navigation Method and Route Memory in Young Adults
 
-# The Effect of Digital Navigation Method on Route Memory in Young People
+**Ayaulym Serikova and Gulnar Khabibullayeva · Narxoz University**
 
-**Authors:** Ayaulym Serikova and Gulnar Khabibullayeva
+[Four-page IEEE paper](paper/main.pdf) · [Run log](results/run.txt) · [Notebook](notebooks/01_data_analysis.ipynb) · [Response to reviewers](Response_Letter.md) · [Verification record](docs/stage3_handoff.md)
 
-## Revised study · stage 1
+Fifty new volunteers aged 18–21 walked one unfamiliar route in Almaty. A randomly shuffled list assigned 25 to a 2GIS map preview of up to three minutes followed by an independent walk (MAP) and 25 to turn-by-turn guidance while walking (TBT, the active baseline). After a two-minute rest, participants took an unexpected memory test. The earlier pilot used a different instrument and a separate sample.
 
-This intermediate revision prepares the data for a new cohort of **50 volunteers** (25 MAP and 25 TBT). The questionnaire, protocol, scoring and public input are ready for analysis. Run `python run_analysis.py` for the revised cohort. The notebook, `results/`, figures and manuscript sources now use this cohort. The checked-in `paper/main.pdf` and older summary CSVs still describe the **20-person pilot**.
+## Reproduce the paper
 
-### Check the public data
+Start in the repository root. Use **64-bit CPython 3.12.10** for the recorded environment. The first install needs network access. The calculations run offline on CPU. No Excel files, account, model weights, TeX installation or previous results are required. The runner reads one [public CSV](data/processed/frequencies.csv) and [configuration](configs/config.yaml). It creates the output directories and replaces the revised tables and figures.
 
-From the repository root, use a fresh Python 3.11 virtual environment. Install the dependencies and run
+### Windows PowerShell
 
-```bash
-python -m pip install -r requirements.txt
-python src/process_data.py
-python -m unittest -v
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe run_analysis.py
+.\.venv\Scripts\python.exe -m unittest -v
+.\.venv\Scripts\python.exe verify_paper.py
 ```
 
-The default command reads [frequencies.csv](data/processed/frequencies.csv) without Excel and prints group totals. In Python, use `from src.process_data import read_counts` and call `read_counts()`. Each measure is a separate sorted distribution. **Never interpret the rows as individual records.** Use the stored `habit_delta` for the paired trip difference.
-
-- [Protocol and questionnaire](docs/methodology_card.md)
-- [Data dictionary, quality checks and SHA-256](docs/data_quality.md)
-- [Data flow and privacy boundary](docs/domain_model.md)
-
-### Regenerate counts with authorized access
-
-Keep both original workbooks outside the checkout. Replace the two example paths with local paths to the survey and key.
+### Linux
 
 ```bash
+python3.12 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip check
+python run_analysis.py
+python -m unittest -v
+python verify_paper.py
+```
+
+The single command `python run_analysis.py` regenerates [comparisons](results/comparisons.csv), [descriptives](results/descriptives.csv), [recognition](results/recognition.csv), [habits](results/habits.csv), [sensitivity](results/sensitivity.csv), [run.txt](results/run.txt), five [plots](reports/figures) in PNG and PDF, and three [paper figure copies](paper/figures). It does not compile the article. See the [pdfLaTeX and Biber instructions](paper/README_START_HERE.txt). Run `verify_paper.py` after the analysis to check the current manuscript inputs against those tables, versions, citation keys and graphics.
+
+### Docker on Linux or Windows with Linux containers
+
+```sh
+docker build -t p460:final .
+docker run --rm --network none p460:final
+docker run --rm --network none p460:final sh -ec "python -m unittest -v && python run_analysis.py && python verify_paper.py"
+```
+
+The image includes the CSV and sources. It excludes the private workbooks, pilot data, notebooks, precomputed results and graphics. To keep files on the host, run the following from a directory where the container name and destination are unused.
+
+```sh
+docker run --name p460-export --network none p460:final
+docker cp p460-export:/app/results ./reproduced-results
+docker cp p460-export:/app/reports ./reproduced-reports
+docker rm p460-export
+```
+
+### Notebook
+
+With the environment active, run `python -m jupyter lab` and select its Python kernel, or execute the notebook into a separate folder. On Windows use `.\.venv\Scripts\Activate.ps1` first, or call `.\.venv\Scripts\jupyter-nbconvert.exe` in place of `python -m jupyter nbconvert`.
+
+```sh
+python -m jupyter nbconvert --to notebook --execute notebooks/01_data_analysis.ipynb --output executed.ipynb --output-dir build --ExecutePreprocessor.kernel_name=python3 --ExecutePreprocessor.timeout=180
+```
+
+## Results to check
+
+| Primary outcome | MAP mean (SD) | TBT mean (SD) | MAP − TBT, pp [95% CI] | Hedges’ g [95% CI] | Exact p | Holm p |
+|---|---:|---:|---:|---:|---:|---:|
+| RQ2 · Direction recall | 79.43% (12.43) | 66.29% (22.16) | +13.14 [3.43, 23.43] | 0.72 [0.21, 1.27] | 0.01605 | 0.01605 |
+| RQ3 · Landmark recognition | 82.67% (10.18) | 70.67% (14.85) | +12.00 [5.00, 19.00] | 0.93 [0.41, 1.58] | 0.00236 | 0.00472 |
+
+SDs and mean accuracy differences use percentage points (pp). Exact two-sided tests count equally likely 25/25 assignments, retaining ties and including the observed boundary. Holm covers these two outcomes. One-sided probabilities are exploratory. Marginal 95% percentile intervals use 10,000 participant resamples, seed 42. The log documents ordering, generator and versions. BCa and single-deletion checks are in the CSVs.
+
+**RQ1 is descriptive.** In the previous 30 days, participants reported 15.78 TBT trips and 10.98 map-study trips on average. The paired **TBT − MAP** mean was +4.80 trips [3.38, 6.20]. Habit reports cannot explain the experimental effects. The study compares complete navigation procedures on one route and measures short-term memory.
+
+## Data and access
+
+- [Study protocol and bilingual questionnaire](docs/methodology_card.md) · [Quality checks and schema](docs/data_quality.md) · [Data flow](docs/domain_model.md) · [Prior studies](docs/literature.md)
+- [Public analysis revision ca28740](https://github.com/ayaulymserikova13-coder/digital-navigation-method-route-memory/tree/ca287405df9b42718c032db4cff191fd87aa3b78) supplies the analysis and data used here. Its compiled PDF was the pilot. For this checkout record `git rev-parse HEAD`.
+- SHA-256 of `data/processed/frequencies.csv` (UTF-8, LF) is `a7a1012185bd11d608ca8c8c9a730d842e030332132cb6ab62b2deb6528ae00d`. Verify with `Get-FileHash data/processed/frequencies.csv -Algorithm SHA256` or `sha256sum data/processed/frequencies.csv`.
+- `python src/process_data.py` validates the public input. Each metric has its own sorted distribution. Never link columns by rank. Use the original within-person `habit_delta` distribution for RQ1.
+- Eligibility checks and item scoring require **both** the private response workbook and the answer key. There is no public download. Authorized holders can run the following in a **disposable checkout** with the two external paths substituted. This overwrites only the public frequency table. Compare its digest before running the analysis.
+
+```sh
 python src/process_data.py --responses "../private/ответы.xlsx" --key "../private/answer_key.xlsx"
 ```
 
-Both options together validate and regenerate only `data/processed/frequencies.csv`. The public data support separate group comparisons. Checking original item scores and participant eligibility requires the private inputs. Never commit source workbooks or linked participant records.
+## Historical and synthetic files
 
-### Synthetic benchmark
+The 20-person pilot used five decisions and ten photographs. Its four summary CSVs in `data/processed/` (everything except `frequencies.csv`), `src/pilot_process_data.py` and `paper/verify_one_sided_tests.py` are historical. The [pilot revision](https://github.com/ayaulymserikova13-coder/digital-navigation-method-route-memory/tree/7e1e42c) preserves its paper, plots and original instructions. Do not pool the cohorts. The optional `python src/benchmark.py` uses six synthetic records from [sample_results.csv](data/sample/sample_results.csv) and writes a separate ignored file.
 
-`python src/benchmark.py` uses `data/sample/sample_results.csv` and writes the ignored `benchmark_results.csv`. The Dockerfile also targets this demonstration. Synthetic observations are excluded from the research data.
-
-## Historical pilot · Tasks 3–4
-
-The following archived findings and instructions apply exclusively to the original 20 participants. The legacy workbook, scoring script, figures and notebook use a different instrument. Do not combine the two cohorts.
-
-<details>
-<summary>Show the pilot design, results, figures and legacy commands</summary>
-
-### 1. Research Overview
-
-This project investigates how digital navigation methods affect route memory in young people.
-
-The experiment compares two navigation conditions:
-
-- **TBT (baseline):** Turn-by-turn digital directions.
-- **MAP:** Prior study of a digital map before walking without navigation assistance.
-
-The research focuses on direction recall accuracy, landmark recognition accuracy, and self-reported navigation habits.
-
-The experimental dataset contains results from 20 participants, with 10 participants in each group.
-
-### 2. Research Questions
-
-**RQ1:** How frequently do participants report using turn-by-turn navigation and prior digital map study for unfamiliar walking trips during the previous 30 days?
-
-**RQ2:** Does navigation method affect direction recall accuracy after one traversal of an unfamiliar walking route?
-
-**RQ3:** Does navigation method affect landmark recognition accuracy after one traversal of an unfamiliar walking route?
-
-### 3. Experimental Design
-
-The study uses a quantitative between-group experimental design.
-
-Each participant completes one traversal of an unfamiliar walking route.
-
-The two experimental conditions are:
-
-- TBT: Navigation instructions are provided at predefined decision points.
-- MAP: Participants study a digital map for three minutes and then walk without the map.
-
-Route memory is assessed using:
-
-- Five direction recall questions.
-- Ten landmark recognition questions.
-
-A standardized two-minute delay is applied before testing.
-
-Direction recall accuracy is the primary outcome. Landmark recognition accuracy is the secondary outcome.
-
-### 4. Data Processing and Statistical Analysis
-
-The analysis is implemented in Python using pandas, NumPy, and Matplotlib.
-
-The processing pipeline performs:
-
-1. Data loading and validation.
-2. Participant-level accuracy calculations.
-3. Descriptive statistics.
-4. Bootstrap estimation of 95% confidence intervals.
-5. Between-group comparisons.
-6. Scientific visualization.
-
-Descriptive statistics include mean, median, standard deviation, and the 25th, 75th, and 95th percentiles.
-
-Bootstrap calculations use 10,000 resamples and a fixed random seed of 42.
-
-Group differences are calculated as:
-
-**Difference = MAP mean - TBT mean**
-
-Confidence intervals are estimated using the percentile bootstrap method.
-
-### 5. Experimental Results
-
-#### 5.1. Descriptive Statistics
-
-| Metric | Group | N | Mean (%) | Median (%) | SD |
-|---|---|---:|---:|---:|---:|
-| Direction recall | TBT | 10 | 72 | 80 | 13.98 |
-| Direction recall | MAP | 10 | 78 | 80 | 17.51 |
-| Landmark recognition | TBT | 10 | 67 | 70 | 11.60 |
-| Landmark recognition | MAP | 10 | 85 | 80 | 8.50 |
-
-#### 5.2. Bootstrap Confidence Intervals
-
-| Metric | Group | Mean (%) | 95% Bootstrap CI (%) |
-|---|---|---:|---|
-| Direction recall | TBT | 72 | [64, 80] |
-| Direction recall | MAP | 78 | [68, 88] |
-| Landmark recognition | TBT | 67 | [60, 74] |
-| Landmark recognition | MAP | 85 | [80, 90] |
-
-#### 5.3. Between-Group Comparisons
-
-| Metric | MAP - TBT (percentage points) | 95% Bootstrap CI |
-|---|---:|---|
-| Direction recall | +6 | [-6, 20] |
-| Landmark recognition | +18 | [10, 27] |
-
-**RQ2 interpretation:** MAP participants achieved a higher mean direction recall accuracy than TBT participants. However, the confidence interval includes zero, so the results do not provide clear evidence of a difference in direction recall.
-
-**RQ3 interpretation:** MAP participants achieved a higher mean landmark recognition accuracy. The bootstrap confidence interval for the difference excludes zero, suggesting evidence of a difference favoring MAP in this sample.
-
-These findings should be interpreted cautiously because each group contains only 10 participants.
-
-### 6. Navigation Habits (RQ1)
-
-Participants reported their navigation habits over the previous 30 days.
-
-| Navigation method | Mean trips | Median trips |
-|---|---:|---:|
-| Turn-by-turn navigation | 15.65 | 15 |
-| Prior digital map study | 9.70 | 10.5 |
-
-The mean paired difference was **5.95 trips**, with a 95% bootstrap confidence interval of **[2.30, 9.60] trips**.
-
-Participants reported more frequent use of turn-by-turn navigation than prior digital map study.
-
-This analysis describes self-reported habits and does not establish a causal effect of navigation frequency on route memory.
-
-### 7. Scientific Visualizations
-
-All scientific figures are available in both high-resolution PNG (300 dpi) and vector PDF formats.
-
-#### Direction Recall Accuracy
-
-![Direction recall with bootstrap confidence intervals](https://github.com/ayaulymserikova13-coder/digital-navigation-method-route-memory/raw/34b946f7e683022853e9e549f865d26eba5d89a5/reports/figures/direction_recall.png)
-
-#### Landmark Recognition Accuracy
-
-![Landmark recognition with bootstrap confidence intervals](https://github.com/ayaulymserikova13-coder/digital-navigation-method-route-memory/raw/34b946f7e683022853e9e549f865d26eba5d89a5/reports/figures/landmark_recognition.png)
-
-#### Between-Group Differences
-
-![Mean differences with bootstrap confidence intervals](https://github.com/ayaulymserikova13-coder/digital-navigation-method-route-memory/raw/34b946f7e683022853e9e549f865d26eba5d89a5/reports/figures/group_differences.png)
-
-#### Navigation Habits
-
-![Paired navigation habits differences](https://github.com/ayaulymserikova13-coder/digital-navigation-method-route-memory/raw/34b946f7e683022853e9e549f865d26eba5d89a5/reports/figures/navigation_habits.png)
-
-### Reproducing the pilot with authorized access
-
-Use historical revision `34b946f` separately for these commands. The pilot uses the original workbook at `data/raw/Route_Memory_Google_Forms_Results.xlsx`. Its historical commands are `python src/pilot_process_data.py` and `python src/visualize.py`. They write pilot files, including local participant scores required by `notebooks/01_data_analysis.ipynb`. Keep those scores private. The historical summary files are `bootstrap_ci.csv`, `data_quality.csv`, `descriptive_statistics.csv` and `group_comparison.csv` in `data/processed/`.
-
-The pilot paper and `paper/verify_one_sided_tests.py` concern the post-data one-sided tests in that cohort.
-
-</details>
-
-## Citation
-
-Serikova, A., & Khabibullayeva, G. (2026). *The Effect of Digital Navigation Method on Route Memory in Young People: A Comparison of Turn-by-Turn Directions and Prior Study of a Digital Map.* GitHub research repository.
-
-## License
-
-This project is licensed under the MIT License. See [LICENSE](LICENSE).
+[MIT license](LICENSE)

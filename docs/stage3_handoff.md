@@ -1,34 +1,31 @@
-# Stage 3 handoff to Gulnar
+# Verification record for the revised cohort
 
-## Reproduce the submitted numbers
+This record follows the [stage 2 handoff](https://github.com/ayaulymserikova13-coder/digital-navigation-method-route-memory/blob/ca287405df9b42718c032db4cff191fd87aa3b78/docs/stage3_handoff.md). PR #3 introduced the counts and protocol. PR #4 integrated the revised analysis. Both tips are ancestors of [ca28740](https://github.com/ayaulymserikova13-coder/digital-navigation-method-route-memory/tree/ca287405df9b42718c032db4cff191fd87aa3b78). The public analysis and frequency table are unchanged here.
 
-Base for stage 2 is PR #3 at 34b946f. Keep the consent statement and the original paired differences. Do not rescore or publish workbooks as part of public reproduction. The older data/processed CSV summaries, paper/verify_one_sided_tests.py and paper/main.pdf are pilot artifacts. Only frequencies.csv supplies the revised estimates.
+## Independent checks
 
-Use Python 3.12.10 for the closest match. With a fresh virtual environment activated, run from the repository root
+1. Re-exported counts in a disposable directory from the two authorized workbooks and independently recounted each bin using the English key. All 19 bilingual codes and unit weights agreed. Both source files were unchanged. The resulting 133 bins matched the public CSV byte for byte. An unauthenticated download of [the input at ca28740](https://raw.githubusercontent.com/ayaulymserikova13-coder/digital-navigation-method-route-memory/ca287405df9b42718c032db4cff191fd87aa3b78/data/processed/frequencies.csv) had the same [SHA-256](data_quality.md).
+2. Tested 64-bit CPython 3.12.10 on Windows in a new environment and a new clone on a second drive, including a space and Cyrillic characters in the path. Excluded result CSVs, all figures, the compiled article, private data, synthetic sample and pilot outputs. Cleared notebook outputs before execution. The new kernel produced all three notebook plots. The command-line runner also worked from outside the clone.
+3. Built the Linux amd64 image from the official Python slim Bookworm base and ran the analysis without network access. The only input under `data/` was the public CSV. Unit tests use generated fixtures for importer failures. The Docker build and Python package installation require internet access.
+4. Compared all five regenerated tables with the public ones, using relative tolerance 1e−10 and absolute tolerance 1e−11 for floating-point values. The Windows PNGs matched byte for byte. All five PDF plots had identical labels and pixels at 300 dpi. Rendered output can agree even when PDF bytes or font metadata differ.
+5. Recomputed the exact tails independently by grouping equal scores and weighting the choices of k from a bin of size m by the binomial coefficient. Both outcomes had 126,410,606,437,752 balanced assignments. The inclusive MAP-greater tails contained 1,014,413,052,764 and 149,211,240,289 assignments respectively. Complementary assignments give equal lower tails. The two-sided probabilities and Holm results agreed with [comparisons.csv](../results/comparisons.csv).
+6. Independently checked sample moments, quartiles, ceiling counts, pooled SD and gamma correction, resampling with the [logged order](../results/run.txt), BCa bias and jackknife acceleration, all single deletions and the power at each approximate detection threshold. These checks used the separate distributions. Individual-level associations cannot be recovered.
+7. Compiled [main.tex](../paper/main.tex) using pdfLaTeX, Biber 2.18 and two further pdfLaTeX passes. Inspected the four two-column pages, two tables, four figures, equation links and 13 DOI links. The final TeX log contained no missing citations, undefined references or overfull boxes.
 
-```sh
-python -m pip install -r requirements.txt
-python src/process_data.py
-python -m unittest -v
-python run_analysis.py
-python verify_paper.py
-python -m jupyter nbconvert --to notebook --execute notebooks/01_data_analysis.ipynb --output executed.ipynb --output-dir build --ExecutePreprocessor.timeout=180
-```
+## How to audit a claim
 
-Create build/ before the notebook command or use Restart Kernel and Run All. Select a kernel using the same interpreter. Local notebook execution used nbclient with Jupyter 1.1.1, nbconvert 7.17.2 and ipykernel 6.29.5 installed. Match results/run.txt for analysis versions, SHA-256, seed and order. Other supported versions should be checked numerically before release. Record a tested environment in the final README.
+Run the [README commands](../README.md) before `python verify_paper.py`. The verifier checks the actual input sections and table cells in their displayed order. It also checks the context of numerical claims in the abstract, results and planning paragraph. It intentionally fails when the wording or units change. Review any such change against the following sources.
 
-- Compare results/comparisons.csv, descriptives.csv, recognition.csv, habits.csv and sensitivity.csv to Tables I–II, the abstract and discussion. Check exact p rounding from CSV. The log display rounds to six decimals.
-- The leave-one-out bounds are ranges of estimates. The two t-model planning sizes printed by verify_paper.py are illustrative. Do not claim prospective power or simultaneous confidence intervals.
-- Check reports/figures/ against paper/figures/ and the notebook. Rendered scores, group_differences and navigation_habits should follow the protocol diagram.
-- Ensure the final Docker context includes the public CSV, configs, analysis and plotting modules, runner and dependencies. Exclude private data. Test the default workflow and notebook in a clean clone. The old benchmark is separate.
-- Compile the IEEE source with Biber. Verify exactly four two-column pages including references, figure order, readable text, equation links, table widths, article identifiers without spaces, page ranges and DOI wraps. Check the citation to Ben-Elia Table 1. Replace the pilot PDF only after these checks. Do not reduce standard IEEE font sizes to fit.
-- Update the README stage label and links, archive pilot instructions clearly, link the verified release revision and log, and update [the response matrix](../Response_Letter.md) only after actual checks. Confirm whether the submission needs an anonymous artifact link.
-- Ask the authors about any prior Task 5 commitments, institutional records, intervention logs, gender, allocation concealment, test and photo order, photo selection, scoring blinding, guidance wording, mixed-method trips and experience anchors. Walking duration was unmeasured. The exact Russian questions are in methodology_card.md. No additional oversight claim is supported. See literature.md for missing source detail.
-- Prepare 3–5 slides for five minutes across both speakers, then three minutes of questions. Cover the gap, active comparison, tied scores and adjusted results, limitations and next experiment. Be ready to explain the sign reversal for RQ1 and the independent cohort.
-- After the final PR, Ayaulym should independently check all numbers and conclusions against the released CSVs.
+| Location | Data and transformation |
+|---|---|
+| Abstract, II-A and Fig. 1 | [Protocol](methodology_card.md) and [configuration](../configs/config.yaml) for design settings. Ages and group sizes come from the observed distributions. Field conduct relies on author records. |
+| Table I | [Descriptives](../results/descriptives.csv) by assigned group and field, sample mean and SD of age, experience and both trip counts |
+| Eqs. (1)–(2), Table II, Figs. 2–3 | [Counts](../data/processed/frequencies.csv) and [comparisons](../results/comparisons.csv), direction then landmark, MAP minus TBT. Divide the excess correct totals by 25 for 0.92 decisions and 1.44 classifications per person. Report percentages for arm means and pp for differences. Round probabilities from CSV precision. |
+| III-A | [Recognition](../results/recognition.csv) by group. Hits use 150 targets and false alarms use 150 foils per arm. The gain of 36 comprises 29 additional hits and 7 additional correct rejections. |
+| III-B, IV-B | [Sensitivity](../results/sensitivity.csv) and the first equal-arm size reaching 80% power under the two-sided pooled t approximation at 0.025. Planning estimates of 37 and 23 use observed Cohen’s d. They are provisional. |
+| III-C, Fig. 4 | Pooled trip medians and quartiles in descriptives. [Habits](../results/habits.csv) uses original within-person TBT minus MAP trips, including sign counts, marginal intervals and deletion range. |
+| I, III-D | [Source comparisons](literature.md). The driving contrast converts error to accuracy by subtraction. Omnibus effects and discriminability have different units. |
 
-## Proposed stage 2 PR
+## Open items
 
-**Title** Report exact two-sided route-memory analyses and respond to all three reviews
-
-**Body** This branch uses the merged public frequencies for the independent 50-person study. It adds exact balanced tests, Holm correction, participant bootstrap intervals, sensitivity checks, figures, an executed notebook and revised manuscript sources. The response matrix tracks 35 items. The final PDF, release documentation, Docker and clean-clone validation remain with stage 3. No private input is needed for the public analysis.
+See the [35 responses](../Response_Letter.md) for the scope of each revision. Only the authors can verify missing field records or institutional documentation. The named repository is public. The local final package needs author review and publication before a post-merge public rerun is possible. Ayaulym should check the contrasts, the exploratory framing, the unavailable protocol details and the final PDF against the released CSVs.
