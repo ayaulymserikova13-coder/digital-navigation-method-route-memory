@@ -5,7 +5,7 @@
 
 ## Revised study · stage 1
 
-This intermediate revision prepares the data for a new cohort of **50 volunteers** (25 MAP and 25 TBT). The questionnaire, protocol, scoring and public input are ready for analysis. The revised statistical analysis, figures and full manuscript are pending. The checked-in PDF, legacy figures, notebook and older summary CSVs describe the separate **20-person pilot**.
+This intermediate revision prepares the data for a new cohort of **50 volunteers** (25 MAP and 25 TBT). The questionnaire, protocol, scoring and public input are ready for analysis. Run `python run_analysis.py` for the revised cohort. The notebook, `results/`, figures and manuscript sources now use this cohort. The checked-in `paper/main.pdf` and older summary CSVs still describe the **20-person pilot**.
 
 ### Check the public data
 
@@ -162,25 +162,25 @@ All scientific figures are available in both high-resolution PNG (300 dpi) and v
 
 #### Direction Recall Accuracy
 
-![Direction recall with bootstrap confidence intervals](reports/figures/direction_recall.png)
+![Direction recall with bootstrap confidence intervals](https://github.com/ayaulymserikova13-coder/digital-navigation-method-route-memory/raw/34b946f7e683022853e9e549f865d26eba5d89a5/reports/figures/direction_recall.png)
 
 #### Landmark Recognition Accuracy
 
-![Landmark recognition with bootstrap confidence intervals](reports/figures/landmark_recognition.png)
+![Landmark recognition with bootstrap confidence intervals](https://github.com/ayaulymserikova13-coder/digital-navigation-method-route-memory/raw/34b946f7e683022853e9e549f865d26eba5d89a5/reports/figures/landmark_recognition.png)
 
 #### Between-Group Differences
 
-![Mean differences with bootstrap confidence intervals](reports/figures/group_differences.png)
+![Mean differences with bootstrap confidence intervals](https://github.com/ayaulymserikova13-coder/digital-navigation-method-route-memory/raw/34b946f7e683022853e9e549f865d26eba5d89a5/reports/figures/group_differences.png)
 
 #### Navigation Habits
 
-![Paired navigation habits differences](reports/figures/navigation_habits.png)
+![Paired navigation habits differences](https://github.com/ayaulymserikova13-coder/digital-navigation-method-route-memory/raw/34b946f7e683022853e9e549f865d26eba5d89a5/reports/figures/navigation_habits.png)
 
 ### Reproducing the pilot with authorized access
 
-The pilot uses the original workbook at `data/raw/Route_Memory_Google_Forms_Results.xlsx`. Its historical commands are `python src/pilot_process_data.py` and `python src/visualize.py`. They write pilot files, including local participant scores required by `notebooks/01_data_analysis.ipynb`. Keep those scores private. The historical summary files are `bootstrap_ci.csv`, `data_quality.csv`, `descriptive_statistics.csv` and `group_comparison.csv` in `data/processed/`.
+Use historical revision `34b946f` separately for these commands. The pilot uses the original workbook at `data/raw/Route_Memory_Google_Forms_Results.xlsx`. Its historical commands are `python src/pilot_process_data.py` and `python src/visualize.py`. They write pilot files, including local participant scores required by `notebooks/01_data_analysis.ipynb`. Keep those scores private. The historical summary files are `bootstrap_ci.csv`, `data_quality.csv`, `descriptive_statistics.csv` and `group_comparison.csv` in `data/processed/`.
 
-The pilot paper and `paper/verify_one_sided_tests.py` concern the post-data one-sided tests in that cohort. The current LaTeX source is a work in progress. Only the revised protocol, measurements and data handling in `paper/sections/02_methodology.tex` apply to the new cohort at this stage.
+The pilot paper and `paper/verify_one_sided_tests.py` concern the post-data one-sided tests in that cohort.
 
 </details>
 

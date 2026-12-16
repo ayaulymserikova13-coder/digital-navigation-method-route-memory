@@ -5,6 +5,7 @@ from importlib.metadata import version
 
 import pandas as pd
 
+from src.visualize import figures
 from src.analysis import B, SEED, compare, habit_checks, sensitivity, summaries
 from src.process_data import COUNTS, ROOT, read_counts
 
@@ -24,6 +25,7 @@ def main():
     for name, table in tables.items():
         table.to_csv(OUT / f"{name}.csv", index=False, float_format="%.12g", lineterminator="\n")
 
+    figures(d, comparisons, habits.loc[0, ["mean_delta", "low", "high"]].to_numpy())
     lines = [f"Python {platform.python_version()}"]
     lines.extend(f"{p} {version(p)}" for p in
                  ["numpy", "pandas", "scipy", "openpyxl", "matplotlib", "PyYAML"])
