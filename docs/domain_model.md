@@ -1,107 +1,45 @@
+# Domain model — digital navigation and route memory
 
-# Domain Model — Digital Navigation Route Memory
+**Authors** Ayaulym Serikova and Gulnar Khabibullayeva
 
-**Authors:** Ayaulym Serikova, Gulnar Khabibullayeva
+## System context
 
-## 1. System Overview
-
-This project analyzes experimental data collected to investigate the effect of digital navigation methods on route memory.
-
-The experiment compares two independent groups:
-
-- **TBT:** Turn-by-turn navigation (baseline).
-- **MAP:** Prior digital map study (comparison group).
-
-The software pipeline validates participant responses, calculates route-memory accuracy, estimates statistical uncertainty, and generates scientific visualizations.
-
-## 2. C4 Model — System Context
+The experiment compares prior map study (MAP) with an active turn-by-turn reference (TBT). A group label identifies the assigned navigation procedure. Every participant also reports past use of **both** methods. A reported trip count has a different meaning from an assignment.
 
 ```mermaid
 flowchart LR
-    R["Researchers"]
-    P["Experiment Participants"]
-    F["Google Forms"]
-    S["Route Memory Analysis System"]
-    G["GitHub Repository"]
-
-    P -->|"Submit responses"| F
-    F -->|"Export Excel data"| R
-    R -->|"Provide experimental dataset"| S
-    S -->|"Generate statistics and figures"| R
-    R -->|"Publish code and non-sensitive results"| G
+    P["Participants"] -->|"Questionnaire and memory tests"| R["Researchers"]
+    R -->|"Private responses and key"| S["Local scoring"]
+    S -->|"Frequency table only"| G["Shared repository"]
+    G -->|"Code, protocol and counts"| A["Analysts"]
 ```
 
-### System Context Explanation
-
-- **Experiment Participants:** Complete direction recall, landmark recognition, and navigation habits questions.
-- **Google Forms:** Collects experimental responses.
-- **Researchers:** Export the dataset, execute the analysis, and interpret the results.
-- **Route Memory Analysis System:** Processes the responses and produces statistical outputs.
-- **GitHub Repository:** Stores reproducible code, documentation, and non-sensitive research artifacts.
-
-## 3. C4 Model — Container View
+## Data flow
 
 ```mermaid
 flowchart TD
-    A["Excel Dataset - Local Input"]
-    B["process_data.py - Data Processing"]
-    C["Processed CSV Files"]
-    D["visualize.py - Scientific Visualization"]
-    E["Jupyter Notebook - Research Analysis"]
-    F["PNG and PDF Figures"]
-    G["Research Results and Interpretation"]
-
-    A -->|"Read and validate"| B
-    B -->|"Export metrics"| C
-    C -->|"Load statistics"| D
-    C -->|"Load participant-level results"| E
-    D -->|"Export scientific figures"| F
-    F -->|"Display figures"| E
-    E -->|"Explain results"| G
+    A["Private survey"] --> C["Validate eligibility, fields and allocation"]
+    B["Private answer key"] --> D["Validate item codes and categories"]
+    C --> E["Score each test and subtract paired trip counts"]
+    D --> E
+    E --> F["Count each value separately by group and metric"]
+    F --> G["frequencies.csv"]
+    G --> H["read_counts validates and expands each distribution"]
+    H --> I["Group summaries and single-outcome comparisons"]
+    S["Synthetic sample"] --> T["benchmark.py"]
+    T --> U["benchmark_results.csv"]
 ```
 
-### Container Responsibilities
+| Entity | Grain and responsibility |
+|---|---|
+| Private survey | One row per participant, including eligibility, assigned group, characteristics, both habits and 19 responses |
+| Private key | One correct Russian answer per scored item, matched by item code |
+| In-memory scores | Two correct counts and percentages, hits, false alarms and a paired habit difference per person |
+| Public frequency table | One occupied bin per group, metric and integer value. Each group–metric distribution sums to 25 |
+| Expanded counts | One sorted list per metric within each group. A row position is a rank in separate distributions and has no participant identity |
 
-**Data Processing — `src/process_data.py`**
+## Reproducibility boundary
 
-- Loads the original Excel dataset.
-- Validates participant IDs, group assignments, and answer options.
-- Calculates direction recall and landmark recognition accuracy.
-- Computes descriptive statistics and bootstrap confidence intervals.
-- Exports processed CSV files.
+`src/process_data.py` validates the two private workbooks before exporting frequencies. Public readers can check the distributions and estimate separate memory contrasts. The paired habit differences survive aggregation because subtraction precedes counting. Subtracting the sorted trip columns would manufacture pairs. Correlations, participant trajectories and covariate adjustments require linked records. Checking consent, the key or individual scoring also requires authorized access to the original workbooks.
 
-**Scientific Visualization — `src/visualize.py`**
-
-- Reads processed statistics.
-- Generates figures with confidence intervals.
-- Exports PNG images at 300 dpi and vector PDF files.
-
-**Research Analysis — `notebooks/01_data_analysis.ipynb`**
-
-- Displays validated experimental results.
-- Presents descriptive statistics and group comparisons.
-- Analyzes self-reported navigation habits.
-- Explains findings and study limitations.
-
-## 4. Data Flow and Reproducibility
-
-The main analysis workflow is:
-
-1. Collect experimental responses using Google Forms.
-2. Export responses to a local Excel file.
-3. Run `python src/process_data.py`.
-4. Run `python src/visualize.py`.
-5. Execute all cells in `notebooks/01_data_analysis.ipynb`.
-6. Review statistical results and scientific figures.
-
-A fixed random seed of 42 is used for bootstrap reproducibility.
-
-## 5. Data Privacy and Limitations
-
-The original participant-level Excel dataset is stored locally and excluded from Git version control.
-
-The repository should contain only research artifacts suitable for public sharing.
-
-The analysis includes 20 participants, with 10 in each navigation group. The small sample size limits the precision and generalizability of the findings.
-
-The diagrams describe the implemented analysis workflow and do not independently verify experimental randomization or protocol adherence.
+The [methodology card](methodology_card.md) records field procedures and measurement definitions. The legacy pilot notebook, visualization script and summary CSVs concern a separate 20-person study. The synthetic benchmark has its own input and output and does not enter either study.

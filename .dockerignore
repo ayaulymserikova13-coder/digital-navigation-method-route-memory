@@ -1,0 +1,10 @@
+# The default image runs only the synthetic benchmark.
+*
+!requirements.txt
+!configs/
+!configs/config.yaml
+!src/
+!src/benchmark.py
+!data/
+!data/sample/
+!data/sample/sample_results.csv

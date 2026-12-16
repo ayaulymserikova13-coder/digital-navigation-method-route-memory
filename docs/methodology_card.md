@@ -1,82 +1,56 @@
 # Methodology Passport Card
 
-## 1 Project Information
+## 1. Study and participants
 
-| Field | Information |
+**Digital navigation method and route memory in young adults**
+
+Ayaulym Serikova and Gulnar Khabibullayeva · [Shared repository](https://github.com/ayaulymserikova13-coder/digital-navigation-method-route-memory)
+
+The revised field experiment used a new convenience sample of 50 volunteers aged 18–21, recruited through acquaintances and university contacts. All reported an unfamiliar route and agreed to participate and to publication of de-identified results. A randomly shuffled list assigned 25 participants to each navigation condition. The shuffle procedure beyond this description and allocation concealment are undocumented. The seed in the configuration applies only to analysis.
+
+The earlier Task 3–4 pilot involved 20 different people, five direction items and ten photographs. Its data stay separate. Both the cohort and the instrument changed, so any difference between studies cannot be attributed to sample size alone.
+
+## 2. Protocol
+
+1. Both groups used 2GIS for one traversal of the same unfamiliar pedestrian route, approximately 985 m off campus in the Auezov District of Almaty. It included seven decision points, one requiring a straight continuation.
+2. Group A (TBT, active baseline) followed turn-by-turn guidance during the walk. Group B (MAP) studied the route map for up to three minutes, could finish earlier and then walked without phone navigation.
+3. No route deviations were observed. Walking times were unmeasured. Participants rested for two minutes without a set task. Brief conversation was possible.
+4. Participants had received no advance warning of the memory test. They answered direction and landmark items. The export lists D before L. Column order alone cannot establish test sequence or photograph presentation order.
+
+Previewing could encourage deliberate encoding even without advance warning. Format, timing and access during walking varied together. The comparison concerns the two complete procedures. Individual study durations, verbatim navigation prompts, interventions, photograph selection, scoring blinding and gender distributions cannot be established from the records.
+
+## 3. Questions, variables and measurement
+
+| Role | Variable | Definition |
+|---|---|---|
+| Assigned factor | Navigation condition | TBT or MAP for the experimental walk |
+| Experimental outcome, RQ2 | Direction recall | 100 × correct left, right or straight choices / 7 |
+| Experimental outcome, RQ3 | Landmark recognition | 100 × (hits + correct rejections) / 12 |
+| Recognition components | Hits and false alarms | Yes to a target and yes to a foil, respectively, each out of six |
+| Measured characteristics | Age and experience | Years and self-rated digital map experience on a 1–5 scale |
+| Descriptive question, RQ1 | Navigation habits | Two counts of unfamiliar walking trips in the past 30 days, reported by each participant |
+
+### Questionnaire and scoring
+
+The source workbook contains abbreviated headings. The following paraphrases describe the two habit questions. Verbatim wording, scale anchors and instructions for trips using both methods are unavailable.
+
+- In the past 30 days, how many times did you walk an unfamiliar route using turn-by-turn digital guidance?
+- In the same period, how many times did you walk an unfamiliar route after studying a digital map?
+
+The participant is the unit of analysis. For RQ1, subtract prior map study trips from TBT trips **within each person** before counting frequencies. These retrospective self-reports describe habits. They cannot establish an effect of habits on memory.
+
+Each memory item earns one point for matching the Russian key. For directions, uniform guessing gives 1/3 expected accuracy and one item changes the score by 14.29 percentage points (pp). For six route photographs and six foils, uniform yes/no guessing gives 1/2 and one item changes the score by 8.33 pp. Record hits and false alarms separately to show how yes responses contribute to accuracy. Short scales can compress high scores.
+
+## 4. Comparisons and quality controls
+
+For each experimental question the contrast is mean MAP accuracy minus mean TBT accuracy in pp. The expectation is MAP > TBT. The revised analysis is exploratory, with two-sided primary tests in one Holm family of two and directional checks only as sensitivity analyses. RQ1 is descriptive. The pilot adopted one-sided tests after seeing its data.
+
+| Check | Required for the revised import |
 |---|---|
-| Research title | The effect of digital navigation method on route memory in young people: a comparison of turn-by-turn directions and prior study of a digital map |
-| Authors | Ayaulym Serikova; Gulnar Khabibullayeva |
-| GitHub repository | https://github.com/khabibullayeva-gulnar/digital-navigation-method-route-memory |
-                    | https://github.com/ayaulymserikova13-coder/digital-navigation-method-route-memory |
+| Eligibility | Consent yes and familiar route no for every record |
+| Allocation | Unique nonblank identifiers and exactly 25 participants in each assigned group |
+| Completeness | Every required field and all 19 keyed items present with valid codes |
+| Values | Ages 18–21, experience 1–5, whole nonnegative trip counts |
+| Scoring | Seven decisions with one straight, six targets and six foils, internally consistent recognition totals |
 
-## 2 Research Type
-
-Quantitative research. A preliminary randomized between-group experiment measures direction recall and landmark recognition after one traversal of an unfamiliar walking route. A structured questionnaire records the number of unfamiliar-route walking trips involving each navigation method during the past 30 days. Both components produce numerical data; no qualitative analysis is planned.
-
-The planned sample is 20 young adult volunteers, randomly assigned to two groups of 10. This is a feasibility-based preliminary study. Pilot participants will not enter the main sample. No participant data have been collected.
-
-## 3 Hypotheses
-
-| Question | Null hypothesis H0 | Alternative hypothesis H1 |
-|---|---|---|
-| RQ1 Navigation habits | H01: The mean reported number of unfamiliar-route walking trips using TBT during the past 30 days equals the mean reported number using prior digital map study. | H11: The mean reported numbers of such trips differ between the two methods. |
-| RQ2 Direction recall | H02: Mean direction recall accuracy after one traversal is equal between the TBT and Map Study groups. | H12: Mean direction recall accuracy after one traversal differs between the groups. |
-| RQ3 Landmark recognition | H03: Mean landmark recognition accuracy after one traversal is equal between the TBT and Map Study groups. | H13: Mean landmark recognition accuracy after one traversal differs between the groups. |
-
-RQ1 compares paired reports from the same participants. RQ2 and RQ3 compare independent groups on the same unfamiliar route. All alternative hypotheses are two-sided. RQ2 is the primary experimental question.
-
-## 4 Variable Classification Matrix
-
-The experimental factor is assigned navigation method. Questionnaire method use is measured rather than assigned. Participant characteristics are recorded, not treated as constants.
-
-| Classification | Variable | Operational definition |
-|---|---|---|
-| Independent | Assigned navigation method | TBT directions during walking, or prior study of a digital map followed by walking without map access. |
-| Dependent Primary | Direction recall accuracy (%) | Correct left/right/straight responses at five photograph-based decision points. |
-| Dependent Secondary | Landmark recognition accuracy (%) | Correct classifications of ten photographs: five encountered objects and five new objects. |
-| Measured factor RQ1 | Navigation method reported | Each participant reports both TBT and prior digital map study; neither is assigned for the questionnaire. |
-| Measured outcome RQ1 | Navigation frequency | Number of unfamiliar-route walking trips involving each method in the past 30 days. |
-| Controlled | Route and planned exposure | Same route, start, finish, direction and one planned traversal. Familiar volunteers are excluded before assignment. |
-| Controlled | Navigation materials | Fixed route map, map orientation, and TBT wording. TBT does not name scored landmarks. |
-| Controlled within condition | Assistance timing | Three minutes of map study in Map Study; standardized digital TBT delivery at predefined points in TBT. |
-| Controlled | Testing | Same photographs, display settings, answer key, item order and scoring. Two-minute delay, then direction test followed by landmark test. |
-| Controlled | Corrections | Standardized safety and correction protocol; wrong turns, unplanned aid and additional exposure are logged. |
-| Controlled | Questionnaire | Same definitions, wording, 30-day period and counting unit. |
-| Controlled Analysis | Processing | Same data schema, configuration, scoring code and fixed software versions. |
-
-Age, map-reading experience and navigation habits are measured participant characteristics, not controlled constants. The proposed experimental settings will be checked in a pilot and finalized before main data collection.
-
-## 5 Selected Metrics and Baseline
-
-### Evaluation Metrics
-
-Direction recall is primary because it answers RQ2, the main experimental question in Task 1. Landmark recognition answers RQ3 as a secondary outcome. Navigation frequency addresses RQ1 separately. The participant is the unit of analysis.
-
-| Metric and role | Formula or measurement | Rationale |
-|---|---|---|
-| Direction recall accuracy (%) — Primary Metric | 100 × correct direction answers / 5 | Measures memory for the required route decisions. |
-| Landmark recognition accuracy (%) — Secondary Metric | 100 × (correctly recognized encountered objects + correctly rejected new objects) / 10 | Measures recognition of route objects, including rejection of objects not encountered. |
-| Navigation frequency RQ1 | Separate trip counts for both methods over 30 days | Describes habits and permits paired comparison. A trip using both methods counts toward both. |
-| Mean accuracy difference — Comparative summary | Mean Map Study accuracy − mean TBT accuracy, in percentage points | Shows effect magnitude and direction separately for both memory outcomes. Positive values favor Map Study. |
-
-Accuracy is calculated for each participant before averaging within groups. Presented but unanswered items score zero; technically incomplete tests are excluded from the corresponding outcome analysis. Missing questionnaire responses are not treated as zero; RQ1 uses participants with both frequency reports available.
-
-### Guardrail Metrics
-
-| Indicator | Threshold | Action |
-|---|---|---|
-| Eligibility and consent | 100% of enrolled volunteers have consent and report no route familiarity. | Do not enroll volunteers failing either requirement. |
-| Unplanned navigation aid | 0 occurrences for a compliant traversal. | Record every occurrence. Keep assigned-group labels; flag deviations for sensitivity analysis. |
-| Procedure-log completeness | 100% of completed sessions have required checklist fields, deviation status and response/missing codes. | Resolve gaps against source records; flag unresolved missingness. |
-| Input validity | 0 invalid codes, duplicate records or missing answer-key entries before scoring. | Stop affected processing and resolve errors before calculation. |
-| Safety and withdrawal | 0 continuations after withdrawal or identification of an unsafe condition. | Stop immediately and record the interruption. |
-
-### Baseline and Comparison
-
-TBT is the active reference condition: 10 participants receive standardized digital movement directions while walking. It provides a practical comparison in which assistance is available during navigation.
-
-Map Study is the comparison condition: 10 participants study the route map for three minutes and then walk without further map access. The designation does not assume that either method performs better.
-
-Participants will be randomly assigned using a documented computer-generated sequence with ten assignments per condition. Both groups complete the same unfamiliar route and memory tests. Corrections and additional route exposure will be recorded under a standardized protocol.
-
-The comparison evaluates two complete navigation conditions, including presentation format and timing of assistance. It does not isolate these components or compare either method with unaided navigation. Findings from the small sample will be interpreted as preliminary.
+Stop on any failure. Resolve the discrepancy against the original records. Do not impute missing answers, exclude rows silently or treat a missing trip count as zero. The common route, timing and materials are protocol settings. The spreadsheets cannot independently verify field conduct. See the [domain model](domain_model.md) for the boundary between private records and public counts.

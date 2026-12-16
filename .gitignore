@@ -36,9 +36,21 @@ dist/
 
 # Original experimental data (private)
 data/raw/
+private/
+*.xls*
+*.ods
+*.zip
+P460_Gulnar*/
+materials/
+reference/
+Review_*.txt
+P460_Review_*.pdf
+~$*
 
 # Participant-level research data (private)
 data/processed/participant_scores.csv
+data/processed/*responses*.csv
+data/processed/*individual*.csv
 
 # Local benchmark output
 benchmark_results.csv
