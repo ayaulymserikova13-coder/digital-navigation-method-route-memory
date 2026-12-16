@@ -1,13 +1,16 @@
+from pathlib import Path
+
 import pandas as pd
 import yaml
 
 # Load configuration
-with open("configs/config.yaml", "r", encoding="utf-8") as file:
+ROOT = Path(__file__).resolve().parents[1]
+with (ROOT / "configs" / "config.yaml").open(encoding="utf-8") as file:
     config = yaml.safe_load(file)
 
 # Load paths and metrics from configuration
-data_path = config["data"]["sample_path"]
-output_path = config["data"]["output_path"]
+data_path = ROOT / config["data"]["sample_path"]
+output_path = ROOT / config["data"]["output_path"]
 
 primary_metric = config["metrics"]["primary"]
 secondary_metric = config["metrics"]["secondary"]
@@ -40,7 +43,7 @@ group_results = df.groupby("group")[
     [primary_metric, secondary_metric]
 ].mean()
 
-print("Digital Navigation Route Memory Benchmark")
+print("Digital Navigation Route Memory Benchmark (synthetic)")
 print("=" * 42)
 
 print("\nRQ1 Navigation Frequency Means")
@@ -52,4 +55,4 @@ print(group_results)
 # Save group benchmark results
 group_results.to_csv(output_path)
 
-print(f"\nResults saved to {output_path}")
+print(f"\nResults saved to {output_path.relative_to(ROOT)}")

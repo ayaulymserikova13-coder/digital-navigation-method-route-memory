@@ -1,0 +1,2 @@
+# The public input checksum must survive checkouts with core.autocrlf enabled.
+data/processed/frequencies.csv text eol=lf

@@ -4,18 +4,33 @@ experiment:
     - TBT
     - MAP
   baseline_group: "TBT"
-  participants_per_group: 10
+  participants_per_group: 25
+  age_years: [18, 21]
+  experience_scale: [1, 5]
+  location: Auezov District, Almaty
+  approximate_distance_m: 985
+  app: 2GIS
   route_type: "unfamiliar walking route"
   traversals: 1
 
 protocol:
-  map_study_minutes: 3
+  map_study_max_minutes: &preview_limit 3
+  map_study_minutes: *preview_limit  # Legacy name, upper limit only
   test_delay_minutes: 2
-  direction_decision_points: 5
-  landmark_photos_total: 10
-  encountered_landmarks: 5
-  new_landmarks: 5
+  direction_decision_points: 7
+  straight_decisions: 1
+  landmark_photos_total: 12
+  encountered_landmarks: 6
+  new_landmarks: 6
+  habit_window_days: 30
 
+analysis:
+  draws: 10000
+  seed: 42  # Resampling only
+  family: [direction, landmark]
+  adjustment: Holm
+
+# These column names and roles belong to the synthetic benchmark.
 metrics:
   primary: "direction_recall_accuracy"
   secondary: "landmark_recognition_accuracy"
@@ -25,7 +40,9 @@ metrics:
 data:
   sample_path: "data/sample/sample_results.csv"
   output_path: "benchmark_results.csv"
+  frequencies_path: "data/processed/frequencies.csv"
 
+# Design settings inherited from the protocol, not individual compliance logs.
 controls:
   same_route: true
   same_start_finish: true

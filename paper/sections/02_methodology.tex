@@ -1,47 +1,53 @@
 \section{Methodology}\label{sec:methods}
 \subsection{Design and Experimental Protocol}
-The study used a quantitative, randomized, between-group design with 20 volunteers ($n=10$ per condition). Each participant encountered the same unfamiliar pedestrian route once. MAP participants studied a digital route map for three minutes, then walked without map access; TBT participants received standardized digital turn instructions during traversal. Both conditions were followed by a two-minute delay before the same memory tests. Thus, the intervention is a \emph{package} of presentation format, timing, and availability; randomization does not isolate these components separately.
+We recruited 50 volunteers aged 18--21 years through acquaintances and university contacts. This convenience sample was independent of the 20-person pilot, which used a different test. All volunteers reported that the route was unfamiliar and consented to participate and to publication of de-identified results. We randomly shuffled the participant list to assign 25 people to each condition (Table~\ref{tab:protocol}).
 
-The direction test contained five photographed decision points; the landmark-recognition test contained ten photographs, five previously encountered and five novel. The questionnaire additionally elicited each participant's reported number of unfamiliar-route trips using each method in the previous 30 days. These paired retrospective reports were measured characteristics (RQ1), \emph{not} the randomized independent variable. Table~\ref{tab:protocol} summarizes the operational settings. The study and computational sequence appear in Fig.~\ref{fig:pipeline}.
 \begin{table}[t]
-\caption{Operational Settings and Measurement Units}\label{tab:protocol}
+\caption{Participant characteristics by assignment, mean (sample SD)}\label{tab:protocol}
 \centering\footnotesize
-\begin{tabular}{p{0.40\columnwidth}p{0.48\columnwidth}}\toprule
-Component & Fixed setting \\\midrule
-Assignment & Randomized; MAP 10, TBT 10 \\
-Exposure & One unfamiliar walking route \\
-MAP preparation & Digital map study, 3 min \\
-TBT assistance & Digital turns during walking \\
-Retention interval & 2 min before testing \\
-Direction measure & 5 photographed decisions \\
-Landmark measure & 5 old and 5 new photos \\
-Habits measure & Paired self-reported trips, 30 days \\
-Bootstrap & 10,000 resamples; seed 42 \\\bottomrule
+\begin{tabular}{@{}lrr@{}}\toprule
+Measure & MAP ($n=25$) & TBT ($n=25$)\\\midrule
+Age (years) & 19.64 (1.22) & 19.32 (1.07)\\
+Digital map experience (1--5) & 3.24 (1.56) & 2.72 (1.51)\\
+TBT trips in 30 days & 16.44 (4.23) & 15.12 (3.35)\\
+Prior map study trips in 30 days & 11.08 (2.74) & 10.88 (3.56)\\\bottomrule
 \end{tabular}
 \end{table}
 
+Each participant walked the same route once, approximately 985~m off campus in the Auezov District of Almaty. Both groups used 2GIS (Fig.~\ref{fig:pipeline}). The active reference group (TBT) followed turn-by-turn instructions during the walk. MAP participants studied the map for up to three minutes, could finish early and then walked without phone navigation. These procedures varied format, timing and access together. We observed no route deviations and did not measure walking time.
+
 \begin{figure}[t]
-\centering
-\fbox{\parbox{0.91\columnwidth}{\centering
-Enrollment ($N=20$) $\longrightarrow$ random assignment\\[3pt]
-\textbf{MAP ($n=10$)}: 3-min map study \quad\textbf{TBT ($n=10$)}: guided walk\\[3pt]
-Same route (one traversal) $\longrightarrow$ 2-min delay\\[3pt]
-5 direction items $+$ 10 landmark items\\[3pt]
-Validation $\longrightarrow$ participant scoring $\longrightarrow$ group contrasts\\[3pt]
-10,000 bootstrap resamples $\longrightarrow$ confidence intervals}}
-\caption{Experiment and computational analysis workflow.}\label{fig:pipeline}
+\centering\footnotesize
+\begin{tabular}{@{}cc@{}}
+\multicolumn{2}{c}{Random allocation ($N=50$)}\\
+$\swarrow$ & $\searrow$\\
+\textbf{TBT} ($n=25$) & \textbf{MAP} ($n=25$)\\
+Guidance while walking & Map preview up to 3 min\\
+& then independent walk\\
+$\searrow$ & $\swarrow$\\
+\multicolumn{2}{c}{2-min rest $\longrightarrow$ unexpected memory test}
+\end{tabular}
+\caption{Timing of navigation assistance on the shared route.}\label{fig:pipeline}
 \end{figure}
 
-\subsection{Outcomes and Statistical Analysis}
-For participant $i$, accuracy was calculated as
+Participants received no advance warning of the memory test. The two-minute rest involved no assigned task and allowed brief conversation. The workbook lists direction items before landmarks. The actual test and photograph presentation order, exact guidance prompts, allocation concealment and scoring blinding are undocumented.
+
+\subsection{Measures}
+Participants chose left, right or straight at each of seven photographed decision points, including one straight continuation (RQ2). For each of twelve photographs they indicated whether they had encountered the landmark (RQ3). Six were targets and six were foils. Uniform guessing gives expected accuracies of $1/3$ and $1/2$, respectively. We verified the Russian key against the English and bilingual answer codes. Each match earned one point.
+
+For participant $i$, the numbers of correct decisions and photograph classifications, $c_{i,D}$ and $c_{i,L}$, yield percentages
 \begin{equation}\label{eq:accuracy}
-D_i=100\frac{c_{i,D}}{5},\qquad L_i=100\frac{c_{i,L}}{10},
+D_i=100\frac{c_{i,D}}{7},\qquad L_i=100\frac{c_{i,L}}{12}.
 \end{equation}
-where $c_{i,D}$ is the number of correct turning decisions and $c_{i,L}$ includes both recognized old landmarks and correctly rejected novel photographs. The unit of analysis is the participant, not the individual item. For $Y\in\{D,L\}$, the primary between-group contrast is
+Landmark accuracy includes hits and correct rejections. We also counted yes responses to targets (hits) and foils (false alarms) separately. For $Y\in\{D,L\}$, we express the difference between mean participant scores in percentage points (pp) as
 \begin{equation}\label{eq:delta}
 \Delta_Y=\overline{Y}_{\mathrm{MAP}}-\overline{Y}_{\mathrm{TBT}}.
 \end{equation}
-Positive values favor MAP. Percentile 95\% bootstrap confidence intervals (CIs) were obtained by independently resampling participants within each assigned group, 10,000 times. The RQ1 paired contrast is instead based on each person's TBT-trip count minus MAP-study-trip count, with paired resampling. The two procedures must not be interchanged. To evaluate the revised directional hypotheses, we additionally computed exact one-sided randomization/permutation $p$-values for $\Delta_Y>0$ by enumerating all $\binom{20}{10}=184{,}756$ equal-size group assignments. The test statistic was the difference in group means, with ties included in the upper tail; the reference threshold was $\alpha=0.05$. These tests are reported as post-data analyses because the directional wording was formally revised after data collection. The original two-sided 95\% bootstrap CIs are retained for comparability and were not replaced with one-sided intervals.
+
+For RQ1, each participant reported how many unfamiliar walking trips in the preceding 30 days involved turn-by-turn guidance and how many followed prior map study. We subtracted the second count from the first within each participant. These self-reports describe past habits. Random assignment applied only to the experimental walk.
+
+% \subsection{Statistical Analysis}
+% Reserved for the revised analysis. The previous tests applied to the pilot.
 
 \subsection{Reproducibility and Data Handling}
-The Python analysis reads the private questionnaire workbook, validates participant identifiers, condition counts and response categories, scores each test, and exports descriptive statistics, group comparisons, data-quality checks, and bootstrap intervals. Group results and publication figures are retained in \texttt{data/processed/} and \texttt{reports/figures/}; individual-level responses are excluded from the public repository. The bootstrap seed and count are recorded in the configuration. The public source permits inspection of code and aggregate results, but the analysis cannot be fully rerun from the public ZIP without access to the protected raw workbook. The separate synthetic-data benchmark is not presented as experimental evidence. Docker execution was not independently verified and is not claimed here.
+We checked eligibility, unique records, group sizes, response codes and key completeness before scoring. The \href{https://github.com/ayaulymserikova13-coder/digital-navigation-method-route-memory}{project repository} provides separate frequency distributions by group, including the paired trip differences. They support group comparisons without linking outcomes to individuals. Rescoring responses requires both private workbooks.
