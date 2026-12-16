@@ -1,14 +1,15 @@
-# The default image runs only the synthetic benchmark.
-*
+# Allow only public inputs, code and sources needed by the verification tests.
+**
 !requirements.txt
-!configs/
-configs/*
 !configs/config.yaml
-!src/
-src/*
-!src/benchmark.py
-!data/
-data/*
-!data/sample/
-data/sample/*
-!data/sample/sample_results.csv
+!data/processed/frequencies.csv
+!src/analysis.py
+!src/process_data.py
+!src/visualize.py
+!run_analysis.py
+!verify_paper.py
+!test_*.py
+!docs/data_quality.md
+!paper/main.tex
+!paper/references.bib
+!paper/sections/*.tex

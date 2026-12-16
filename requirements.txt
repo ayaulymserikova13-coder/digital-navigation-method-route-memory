@@ -1,14 +1,12 @@
-# Survey import, public counts and the synthetic benchmark
+# Direct analysis dependencies used for results/run.txt (CPython 3.12.10)
+numpy==2.1.3
 pandas==2.2.3
+scipy==1.14.1
+matplotlib==3.9.2
 PyYAML==6.0.2
 openpyxl==3.1.5
 
-# Retain the pilot analysis, figures and notebook environment
-numpy>=1.26,<3
-matplotlib>=3.8,<4
-jupyter>=1.0,<2
-
-# Revised cohort inference and notebook execution
-scipy>=1.14,<2
-nbconvert>=7,<8
-ipykernel>=6,<8
+# Notebook UI, execution and kernel
+jupyter==1.1.1
+nbconvert==7.17.2
+ipykernel==6.29.5
