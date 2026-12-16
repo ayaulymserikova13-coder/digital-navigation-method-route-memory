@@ -1,0 +1,51 @@
+Python 3.12.10
+numpy 2.1.3
+pandas 2.2.3
+scipy 1.14.1
+openpyxl 3.1.5
+matplotlib 3.9.2
+PyYAML 6.0.2
+frequencies.csv SHA256 a7a1012185bd11d608ca8c8c9a730d842e030332132cb6ab62b2deb6528ae00d
+N=50, groups={'MAP': 25, 'TBT': 25}, seed=42, draws=10000
+Sorted within arms. PCG64: direction MAP/TBT then landmark MAP/TBT.
+Pooled habit_delta: MAP then TBT, fresh PCG64. SciPy BCa resets RandomState per estimate.
+Marginal 95% percentile intervals. Exact balanced assignment, Holm across both outcomes.
+comparisons
+  outcome  MAP_n  TBT_n  MAP_correct  TBT_correct  trials_per_group   MAP_pct   TBT_pct    MAP_sd    TBT_sd  difference_pp      low      high  BCa_low  BCa_high        g    g_low   g_high  leave_one_out_min  leave_one_out_max  p_two_sided  exploratory_MAP_greater   p_Holm
+direction     25     25          139          116               175 79.428571 66.285714 12.426656 22.162050      13.142857 3.428571 23.428571 4.000000 23.428571 0.720027 0.214159 1.266745          10.976190          14.547619     0.016049                 0.008025 0.016049
+ landmark     25     25          248          212               300 82.666667 70.666667 10.183502 14.852672      12.000000 5.000000 19.000000 5.333333 18.666667 0.927550 0.408576 1.581395          10.791667          13.013889     0.002361                 0.001180 0.004721
+descriptives
+group         field  n      mean        sd        Q1    median        Q3       min        max
+  All           Age 50 19.480000  1.147135 19.000000 19.000000 21.000000 18.000000  21.000000
+  All           Exp 50  2.980000  1.545104  1.250000  3.000000  4.000000  1.000000   5.000000
+  All           TBT 50 15.780000  3.834803 13.000000 16.000000 18.000000  6.000000  25.000000
+  All           MAP 50 10.980000  3.146037  9.000000 11.000000 13.000000  5.000000  20.000000
+  All   habit_delta 50  4.800000  5.138887  3.000000  5.000000  7.750000 -7.000000  16.000000
+  All direction_pct 50 72.857143 18.980689 57.142857 71.428571 85.714286 14.285714 100.000000
+  All  landmark_pct 50 76.666667 13.984929 66.666667 79.166667 83.333333 41.666667 100.000000
+  MAP           Age 25 19.640000  1.220656 19.000000 20.000000 21.000000 18.000000  21.000000
+  MAP           Exp 25  3.240000  1.562050  2.000000  3.000000  5.000000  1.000000   5.000000
+  MAP           TBT 25 16.440000  4.233596 13.000000 16.000000 20.000000 10.000000  25.000000
+  MAP           MAP 25 11.080000  2.737395  9.000000 11.000000 13.000000  6.000000  16.000000
+  MAP   habit_delta 25  5.360000  5.032229  3.000000  5.000000  8.000000 -5.000000  16.000000
+  MAP direction_pct 25 79.428571 12.426656 71.428571 85.714286 85.714286 57.142857 100.000000
+  MAP  landmark_pct 25 82.666667 10.183502 75.000000 83.333333 91.666667 58.333333 100.000000
+  TBT           Age 25 19.320000  1.069268 19.000000 19.000000 20.000000 18.000000  21.000000
+  TBT           Exp 25  2.720000  1.514376  1.000000  3.000000  4.000000  1.000000   5.000000
+  TBT           TBT 25 15.120000  3.345644 13.000000 15.000000 18.000000  6.000000  20.000000
+  TBT           MAP 25 10.880000  3.562770  8.000000 11.000000 13.000000  5.000000  20.000000
+  TBT   habit_delta 25  4.240000  5.285830  1.000000  4.000000  7.000000 -7.000000  14.000000
+  TBT direction_pct 25 66.285714 22.162050 57.142857 71.428571 85.714286 14.285714 100.000000
+  TBT  landmark_pct 25 70.666667 14.852672 58.333333 75.000000 83.333333 41.666667  91.666667
+recognition
+group  targets  foils  hits  false_alarms   hit_pct    FA_pct  max_D_n  max_L_n
+  All      300    300   237            77 79.000000 25.666667        5        2
+  MAP      150    150   133            35 88.666667 23.333333        3        2
+  TBT      150    150   104            42 69.333333 28.000000        2        0
+habits
+ mean_delta  low  high  BCa_low  BCa_high  leave_one_out_min  leave_one_out_max  positive  tied  negative
+        4.8 3.38   6.2     3.42       6.2           4.571429           5.040816        39     1        10
+sensitivity
+ alpha  power  Cohen_d
+ 0.050    0.8 0.808708
+ 0.025    0.8 0.895613
