@@ -33,6 +33,15 @@ tempCodeRunnerFile.py
 build/
 dist/
 *.egg-info/
+paper/*.aux
+paper/*.bbl
+paper/*.bcf
+paper/*.blg
+paper/*.out
+paper/*.run.xml
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.synctex.gz
 
 # Original experimental data (private)
 data/raw/

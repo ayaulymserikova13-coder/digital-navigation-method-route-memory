@@ -42,4 +42,4 @@ flowchart TD
 
 `src/process_data.py` validates the two private workbooks before exporting frequencies. Public readers can check the distributions and estimate separate memory contrasts. The paired habit differences survive aggregation because subtraction precedes counting. Subtracting the sorted trip columns would manufacture pairs. Correlations, participant trajectories and covariate adjustments require linked records. Checking consent, the key or individual scoring also requires authorized access to the original workbooks.
 
-The [methodology card](methodology_card.md) records field procedures and measurement definitions. The legacy pilot notebook, visualization script and summary CSVs concern a separate 20-person study. The synthetic benchmark has its own input and output and does not enter either study.
+The [methodology card](methodology_card.md) records field procedures and measurement definitions. The current notebook and figures use the revised cohort. The historical summary CSVs and the earlier notebook at revision 7e1e42c concern a separate 20-person study. The synthetic benchmark has its own input and output and does not enter either study.
