@@ -7,3 +7,8 @@ openpyxl==3.1.5
 numpy>=1.26,<3
 matplotlib>=3.8,<4
 jupyter>=1.0,<2
+
+# Revised cohort inference and notebook execution
+scipy>=1.14,<2
+nbconvert>=7,<8
+ipykernel>=6,<8
