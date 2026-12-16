@@ -101,11 +101,13 @@ def sensitivity(alpha, n=GROUP_SIZE):
     df = 2*n - 2
     cutoff = stats.t.isf(alpha/2, df)
 
-    def power(d):
-        dist = stats.nct(df, d*sqrt(n/2))
+    def power(ncp):
+        dist = stats.nct(df, ncp)
         return dist.sf(cutoff) + dist.cdf(-cutoff)
 
-    return optimize.brentq(lambda d: power(d)-0.8, 0, 5)
+    # Bound noncentrality directly to avoid unstable far-tail evaluations as n grows.
+    ncp = optimize.brentq(lambda value: power(value) - 0.8, 0, 5)
+    return ncp / sqrt(n/2)
 
 
 def summaries(d):

@@ -53,5 +53,18 @@ class AnalysisTests(unittest.TestCase):
             self.assertTrue(((0 < r[lower]) & (r[lower] < r[point]) & (r[point] < r[upper])).all())
 
     def test_detectability(self):
-        self.assertAlmostEqual(sensitivity(.05), .809, places=3)
-        self.assertGreater(sensitivity(.025), sensitivity(.05))
+        self.assertAlmostEqual(sensitivity(.05), .808707778922, places=10)
+        self.assertAlmostEqual(sensitivity(.025), .895612844969, places=10)
+
+    def test_detectability_across_group_sizes(self):
+        # Reference values from SciPy 1.14.1 before changing the root parameter.
+        for n, d05, d025 in [
+            (8, 1.506634227876, 1.697141103095),
+            (10, 1.324947392579, 1.484176648414),
+            (23, .844728318805, .936061279046),
+            (25, .808707778922, .895612844969),
+            (37, .660204633953, .729576569222),
+        ]:
+            for alpha, expected in [(.05, d05), (.025, d025)]:
+                with self.subTest(n=n, alpha=alpha):
+                    self.assertAlmostEqual(sensitivity(alpha, n), expected, places=10)
