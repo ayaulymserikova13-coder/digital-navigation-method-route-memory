@@ -3,7 +3,48 @@
 
 **Authors:** Ayaulym Serikova and Gulnar Khabibullayeva
 
-## 1. Research Overview
+## Revised study · stage 1
+
+This intermediate revision prepares the data for a new cohort of **50 volunteers** (25 MAP and 25 TBT). The questionnaire, protocol, scoring and public input are ready for analysis. The revised statistical analysis, figures and full manuscript are pending. The checked-in PDF, legacy figures, notebook and older summary CSVs describe the separate **20-person pilot**.
+
+### Check the public data
+
+From the repository root, use a fresh Python 3.11 virtual environment. Install the dependencies and run
+
+```bash
+python -m pip install -r requirements.txt
+python src/process_data.py
+python -m unittest -v
+```
+
+The default command reads [frequencies.csv](data/processed/frequencies.csv) without Excel and prints group totals. In Python, use `from src.process_data import read_counts` and call `read_counts()`. Each measure is a separate sorted distribution. **Never interpret the rows as individual records.** Use the stored `habit_delta` for the paired trip difference.
+
+- [Protocol and questionnaire](docs/methodology_card.md)
+- [Data dictionary, quality checks and SHA-256](docs/data_quality.md)
+- [Data flow and privacy boundary](docs/domain_model.md)
+
+### Regenerate counts with authorized access
+
+Keep both original workbooks outside the checkout. Replace the two example paths with local paths to the survey and key.
+
+```bash
+python src/process_data.py --responses "../private/ответы.xlsx" --key "../private/answer_key.xlsx"
+```
+
+Both options together validate and regenerate only `data/processed/frequencies.csv`. The public data support separate group comparisons. Checking original item scores and participant eligibility requires the private inputs. Never commit source workbooks or linked participant records.
+
+### Synthetic benchmark
+
+`python src/benchmark.py` uses `data/sample/sample_results.csv` and writes the ignored `benchmark_results.csv`. The Dockerfile also targets this demonstration. Synthetic observations are excluded from the research data.
+
+## Historical pilot · Tasks 3–4
+
+The following archived findings and instructions apply exclusively to the original 20 participants. The legacy workbook, scoring script, figures and notebook use a different instrument. Do not combine the two cohorts.
+
+<details>
+<summary>Show the pilot design, results, figures and legacy commands</summary>
+
+### 1. Research Overview
 
 This project investigates how digital navigation methods affect route memory in young people.
 
@@ -16,7 +57,7 @@ The research focuses on direction recall accuracy, landmark recognition accuracy
 
 The experimental dataset contains results from 20 participants, with 10 participants in each group.
 
-## 2. Research Questions
+### 2. Research Questions
 
 **RQ1:** How frequently do participants report using turn-by-turn navigation and prior digital map study for unfamiliar walking trips during the previous 30 days?
 
@@ -24,7 +65,7 @@ The experimental dataset contains results from 20 participants, with 10 particip
 
 **RQ3:** Does navigation method affect landmark recognition accuracy after one traversal of an unfamiliar walking route?
 
-## 3. Experimental Design
+### 3. Experimental Design
 
 The study uses a quantitative between-group experimental design.
 
@@ -44,7 +85,7 @@ A standardized two-minute delay is applied before testing.
 
 Direction recall accuracy is the primary outcome. Landmark recognition accuracy is the secondary outcome.
 
-## 4. Data Processing and Statistical Analysis
+### 4. Data Processing and Statistical Analysis
 
 The analysis is implemented in Python using pandas, NumPy, and Matplotlib.
 
@@ -67,9 +108,9 @@ Group differences are calculated as:
 
 Confidence intervals are estimated using the percentile bootstrap method.
 
-## 5. Experimental Results
+### 5. Experimental Results
 
-### 5.1. Descriptive Statistics
+#### 5.1. Descriptive Statistics
 
 | Metric | Group | N | Mean (%) | Median (%) | SD |
 |---|---|---:|---:|---:|---:|
@@ -78,7 +119,7 @@ Confidence intervals are estimated using the percentile bootstrap method.
 | Landmark recognition | TBT | 10 | 67 | 70 | 11.60 |
 | Landmark recognition | MAP | 10 | 85 | 80 | 8.50 |
 
-### 5.2. Bootstrap Confidence Intervals
+#### 5.2. Bootstrap Confidence Intervals
 
 | Metric | Group | Mean (%) | 95% Bootstrap CI (%) |
 |---|---|---:|---|
@@ -87,7 +128,7 @@ Confidence intervals are estimated using the percentile bootstrap method.
 | Landmark recognition | TBT | 67 | [60, 74] |
 | Landmark recognition | MAP | 85 | [80, 90] |
 
-### 5.3. Between-Group Comparisons
+#### 5.3. Between-Group Comparisons
 
 | Metric | MAP - TBT (percentage points) | 95% Bootstrap CI |
 |---|---:|---|
@@ -100,7 +141,7 @@ Confidence intervals are estimated using the percentile bootstrap method.
 
 These findings should be interpreted cautiously because each group contains only 10 participants.
 
-## 6. Navigation Habits (RQ1)
+### 6. Navigation Habits (RQ1)
 
 Participants reported their navigation habits over the previous 30 days.
 
@@ -115,143 +156,38 @@ Participants reported more frequent use of turn-by-turn navigation than prior di
 
 This analysis describes self-reported habits and does not establish a causal effect of navigation frequency on route memory.
 
-## 7. Scientific Visualizations
+### 7. Scientific Visualizations
 
 All scientific figures are available in both high-resolution PNG (300 dpi) and vector PDF formats.
 
-### Direction Recall Accuracy
+#### Direction Recall Accuracy
 
 ![Direction recall with bootstrap confidence intervals](reports/figures/direction_recall.png)
 
-### Landmark Recognition Accuracy
+#### Landmark Recognition Accuracy
 
 ![Landmark recognition with bootstrap confidence intervals](reports/figures/landmark_recognition.png)
 
-### Between-Group Differences
+#### Between-Group Differences
 
 ![Mean differences with bootstrap confidence intervals](reports/figures/group_differences.png)
 
-### Navigation Habits
+#### Navigation Habits
 
 ![Paired navigation habits differences](reports/figures/navigation_habits.png)
 
-## 8. Project Architecture
+### Reproducing the pilot with authorized access
 
-The research data-processing workflow is documented using C4-style Mermaid diagrams.
+The pilot uses the original workbook at `data/raw/Route_Memory_Google_Forms_Results.xlsx`. Its historical commands are `python src/pilot_process_data.py` and `python src/visualize.py`. They write pilot files, including local participant scores required by `notebooks/01_data_analysis.ipynb`. Keep those scores private. The historical summary files are `bootstrap_ci.csv`, `data_quality.csv`, `descriptive_statistics.csv` and `group_comparison.csv` in `data/processed/`.
 
-The architecture includes:
+The pilot paper and `paper/verify_one_sided_tests.py` concern the post-data one-sided tests in that cohort. The current LaTeX source is a work in progress. Only the revised protocol, measurements and data handling in `paper/sections/02_methodology.tex` apply to the new cohort at this stage.
 
-- Research participants and data collection.
-- Original experimental data.
-- Python data-processing scripts.
-- Processed statistical summaries.
-- Scientific visualization.
-- Jupyter Notebook analysis.
-- Research documentation and GitHub.
+</details>
 
-See [Domain Model](docs/domain_model.md).
-
-## 9. Project Structure
-
-```text
-digital-navigation-method-route-memory/
-|-- configs/
-|   `-- config.yaml
-|-- data/
-|   |-- raw/                  # Private experimental data
-|   |-- processed/            # Statistical summaries
-|   `-- sample/               # Synthetic Task 2 sample
-|-- docs/
-|   |-- methodology_card.md
-|   `-- domain_model.md
-|-- notebooks/
-|   `-- 01_data_analysis.ipynb
-|-- reports/
-|   `-- figures/
-|-- src/
-|   |-- benchmark.py
-|   |-- process_data.py
-|   `-- visualize.py
-|-- .gitignore
-|-- Dockerfile
-|-- LICENSE
-|-- README.md
-`-- requirements.txt
-```
-
-## 10. Installation
-
-**Requirements:** Python 3.11 or newer.
-
-Clone the repository and install dependencies:
-
-```bash
-git clone https://github.com/ayaulymserikova13-coder/digital-navigation-method-route-memory.git
-cd digital-navigation-method-route-memory
-python -m pip install -r requirements.txt
-```
-
-## 11. Running the Analysis
-
-### Task 2: Synthetic Benchmark
-
-The original benchmark uses synthetic demonstration data.
-
-```bash
-python src/benchmark.py
-```
-
-The sample dataset is located at `data/sample/sample_results.csv`.
-
-Synthetic Task 2 results must not be interpreted as experimental findings.
-
-### Task 3: Experimental Data Analysis
-
-If authorized access to the original experimental Excel dataset is available, place it at:
-
-```text
-data/raw/Route_Memory_Google_Forms_Results.xlsx
-```
-
-Then run:
-
-```bash
-python src/process_data.py
-python src/visualize.py
-```
-
-Open `notebooks/01_data_analysis.ipynb` in VS Code or Jupyter and run all cells.
-
-**Reproducibility limitation:** The original participant-level data are excluded from the public repository for privacy reasons. Recalculation from raw responses requires authorized access to the private dataset.
-
-The repository includes aggregated statistical summaries and generated scientific figures for reviewing the reported results.
-
-## 12. Data Quality and Limitations
-
-The analysis checks participant identifiers, group assignments, answer categories, and accuracy ranges.
-
-The processed dataset contains 20 participants, with 10 in each group.
-
-Study limitations include:
-
-- Small sample size.
-- Limited generalizability.
-- Self-reported navigation habits.
-- Uncertainty in estimated group differences.
-- Restricted public access to participant-level experimental data.
-
-Bootstrap confidence intervals describe statistical uncertainty but do not eliminate possible experimental biases.
-
-## 13. Methodology
-
-The detailed methodology is available in:
-
-[Methodology Passport Card](docs/methodology_card.md)
-
-## 14. Citation
+## Citation
 
 Serikova, A., & Khabibullayeva, G. (2026). *The Effect of Digital Navigation Method on Route Memory in Young People: A Comparison of Turn-by-Turn Directions and Prior Study of a Digital Map.* GitHub research repository.
 
-## 15. License
+## License
 
 This project is licensed under the MIT License. See [LICENSE](LICENSE).

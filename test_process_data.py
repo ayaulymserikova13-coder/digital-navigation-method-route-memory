@@ -1,5 +1,6 @@
-"""Synthetic fixtures exercise the importer without participant records."""
+"""Validate the public input and exercise the importer with synthetic fixtures."""
 
+import hashlib
 import tempfile
 import unittest
 from pathlib import Path
@@ -146,6 +147,28 @@ class FrequencyTests(unittest.TestCase):
             table.to_csv(self.path, index=False)
             with self.subTest(metric=metric, value=value), self.assertRaises(ValueError):
                 data.read_counts(self.path)
+
+
+class PublishedDataTests(unittest.TestCase):
+    def test_checksum_and_totals(self):
+        digest = hashlib.sha256(data.COUNTS.read_bytes()).hexdigest()
+        self.assertEqual(digest, "a7a1012185bd11d608ca8c8c9a730d842e030332132cb6ab62b2deb6528ae00d")
+        self.assertIn(digest, (data.ROOT / "docs/data_quality.md").read_text(encoding="utf-8"))
+        d = data.read_counts()
+        self.assertEqual(d.groupby("group").size().to_dict(), {"MAP": 25, "TBT": 25})
+        fields = ["direction", "landmark", "hits", "false_alarms"]
+        self.assertEqual(d.groupby("group")[fields].sum().values.tolist(),
+                         [[139, 248, 133, 35], [116, 212, 104, 42]])
+        self.assertEqual(d[["TBT", "MAP", "habit_delta"]].mean().tolist(),
+                         [15.78, 10.98, 4.80])
+
+    def test_participant_characteristics(self):
+        d = data.read_counts()
+        methods = (data.ROOT / "paper/sections/02_methodology.tex").read_text(encoding="utf-8")
+        for field in ["Age", "Exp", "TBT", "MAP"]:
+            groups = d.groupby("group")[field]
+            cells = [f"{x.mean():.2f} ({x.std():.2f})" for _, x in groups]
+            self.assertIn(" & ".join(cells), methods)
 
 
 if __name__ == "__main__":
