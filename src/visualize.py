@@ -1,309 +1,85 @@
-
+"""Revised cohort figures, also runnable as python src/visualize.py."""
 from pathlib import Path
+from shutil import copyfile
 
+import matplotlib as mpl
 import matplotlib.pyplot as plt
-import pandas as pd
-
-# Project paths
-ROOT = Path(__file__).resolve().parent.parent
-DATA_FILE = ROOT / "data" / "processed" / "bootstrap_ci.csv"
-FIGURES_DIR = ROOT / "reports" / "figures"
-
-FIGURES_DIR.mkdir(parents=True, exist_ok=True)
-
-# Load calculated statistics
-df = pd.read_csv(DATA_FILE)
-
-# Select primary research metric
-metric = "direction_recall_accuracy"
-
-plot_data = (
-    df[df["metric"] == metric]
-    .set_index("group")
-    .loc[["TBT", "MAP"]]
-)
-
-means = plot_data["mean"].to_numpy()
-lower_errors = means - plot_data["ci_lower"].to_numpy()
-upper_errors = plot_data["ci_upper"].to_numpy() - means
-
-# Create scientific figure
-fig, ax = plt.subplots(figsize=(7, 5))
-
-positions = [0, 1]
-colors = ["#0072B2", "#E69F00"]
-
-ax.bar(
-    positions,
-    means,
-    color=colors,
-    width=0.55,
-    alpha=0.85
-)
-
-ax.errorbar(
-    positions,
-    means,
-    yerr=[lower_errors, upper_errors],
-    fmt="o",
-    color="black",
-    capsize=6,
-    linewidth=1.8,
-    markersize=5
-)
-
-ax.set_xticks(positions)
-ax.set_xticklabels(["TBT (baseline)", "MAP"])
-ax.set_ylabel("Direction recall accuracy (%)")
-ax.set_xlabel("Navigation method")
-ax.set_title("Direction Recall by Navigation Method")
-
-ax.set_ylim(0, 105)
-ax.grid(axis="y", alpha=0.25)
-ax.set_axisbelow(True)
-
-fig.tight_layout()
-
-# Save publication-ready figures
-png_path = FIGURES_DIR / "direction_recall.png"
-pdf_path = FIGURES_DIR / "direction_recall.pdf"
-
-fig.savefig(png_path, dpi=300, bbox_inches="tight")
-fig.savefig(pdf_path, bbox_inches="tight")
-
-plt.close(fig)
-
-print("Direction recall figure created successfully")
-print("PNG:", png_path)
-print("PDF:", pdf_path)
-
-
-# Second figure: Landmark Recognition Accuracy
-metric = "landmark_recognition_accuracy"
-
-plot_data = (
-    df[df["metric"] == metric]
-    .set_index("group")
-    .loc[["TBT", "MAP"]]
-)
-
-means = plot_data["mean"].to_numpy()
-lower_errors = means - plot_data["ci_lower"].to_numpy()
-upper_errors = plot_data["ci_upper"].to_numpy() - means
-
-fig, ax = plt.subplots(figsize=(7, 5))
-
-ax.bar(
-    positions,
-    means,
-    color=colors,
-    width=0.55,
-    alpha=0.85
-)
-
-ax.errorbar(
-    positions,
-    means,
-    yerr=[lower_errors, upper_errors],
-    fmt="o",
-    color="black",
-    capsize=6,
-    linewidth=1.8,
-    markersize=5
-)
-
-ax.set_xticks(positions)
-ax.set_xticklabels(["TBT (baseline)", "MAP"])
-ax.set_ylabel("Landmark recognition accuracy (%)")
-ax.set_xlabel("Navigation method")
-ax.set_title("Landmark Recognition by Navigation Method")
-
-ax.set_ylim(0, 105)
-ax.grid(axis="y", alpha=0.25)
-ax.set_axisbelow(True)
-
-fig.tight_layout()
-
-png_path = FIGURES_DIR / "landmark_recognition.png"
-pdf_path = FIGURES_DIR / "landmark_recognition.pdf"
-
-fig.savefig(png_path, dpi=300, bbox_inches="tight")
-fig.savefig(pdf_path, bbox_inches="tight")
-
-plt.close(fig)
-
-print("\nLandmark recognition figure created successfully")
-print("PNG:", png_path)
-print("PDF:", pdf_path)
-
-
-# Third figure: MAP minus TBT group differences
-comparison_file = ROOT / "data" / "processed" / "group_comparison.csv"
-comparison = pd.read_csv(comparison_file)
-
-metric_order = [
-    "direction_recall_accuracy",
-    "landmark_recognition_accuracy"
-]
-
-comparison = (
-    comparison.set_index("metric")
-    .loc[metric_order]
-)
-
-differences = comparison["difference_pp"].to_numpy()
-lower = comparison["ci_lower"].to_numpy()
-upper = comparison["ci_upper"].to_numpy()
-
-# Asymmetric 95% confidence intervals
-errors = [
-    differences - lower,
-    upper - differences
-]
-
-labels = [
-    "Direction recall",
-    "Landmark recognition"
-]
-
-fig, ax = plt.subplots(figsize=(8, 4.8))
-
-y_positions = [1, 0]
-
-ax.errorbar(
-    differences,
-    y_positions,
-    xerr=errors,
-    fmt="o",
-    color="#0072B2",
-    ecolor="#0072B2",
-    markersize=9,
-    capsize=6,
-    linewidth=2
-)
-
-# Zero means no difference between groups
-ax.axvline(
-    x=0,
-    color="gray",
-    linestyle="--",
-    linewidth=1.5
-)
-
-ax.set_yticks(y_positions)
-ax.set_yticklabels(labels)
-
-ax.set_xlabel("Mean difference: MAP - TBT (percentage points)")
-ax.set_title("Navigation Method Effects on Route Memory")
-
-ax.set_xlim(-15, 35)
-ax.set_ylim(-0.5, 1.5)
-ax.grid(axis="x", alpha=0.25)
-ax.set_axisbelow(True)
-
-fig.tight_layout()
-
-png_path = FIGURES_DIR / "group_differences.png"
-pdf_path = FIGURES_DIR / "group_differences.pdf"
-
-fig.savefig(png_path, dpi=300, bbox_inches="tight")
-fig.savefig(pdf_path, bbox_inches="tight")
-
-plt.close(fig)
-
-print("\nGroup differences figure created successfully")
-print("PNG:", png_path)
-print("PDF:", pdf_path)
-
-
-# Fourth figure: Self-Reported Navigation Habits (RQ1)
 import numpy as np
 
-participant_file = ROOT / "data" / "processed" / "participant_scores.csv"
-participants = pd.read_csv(participant_file)
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "reports" / "figures"
+COLORS = {"TBT": "#22558A", "MAP": "#007669"}
+INK = "#1A2538"
 
-# Paired differences for each participant
-paired_differences = (
-    participants["tbt_trips_30d"] -
-    participants["map_study_trips_30d"]
-).to_numpy()
 
-mean_difference = paired_differences.mean()
+def save(fig, name):
+    OUT.mkdir(parents=True, exist_ok=True)
+    paper = ROOT / "paper" / "figures"
+    paper.mkdir(parents=True, exist_ok=True)
+    fig.savefig(OUT / f"{name}.png", dpi=600)
+    pdf = OUT / f"{name}.pdf"
+    fig.savefig(pdf, metadata={"CreationDate": None})
+    if name in ("scores", "navigation_habits", "group_differences"):
+        copyfile(pdf, paper / pdf.name)
+    plt.close(fig)
 
-# Bootstrap 95% confidence interval
-rng = np.random.default_rng(42)
-n_bootstrap = 10000
 
-bootstrap_means = np.array([
-    rng.choice(
-        paired_differences,
-        size=len(paired_differences),
-        replace=True
-    ).mean()
-    for _ in range(n_bootstrap)
-])
+def scores(ax, d, field, label):
+    for pos, (group, color) in enumerate(COLORS.items()):
+        x = d.loc[d.group == group, field + "_pct"].to_numpy()
+        for value, n in zip(*np.unique(x, return_counts=True)):
+            offsets = (np.arange(n) - (n-1)/2)*.072
+            ax.scatter(pos+offsets, np.full(n, value), s=6, color=color, linewidths=0)
+        ax.hlines(x.mean(), pos+.32, pos+.47, color=INK, lw=1.3)
+    ax.set(xticks=[0, 1], xticklabels=list(COLORS), xlim=(-.53, 1.53),
+           ylim=(-2, 105), yticks=range(0, 101, 20), ylabel=label+" (%)")
+    ax.grid(axis="y", color="#DFE5EC", lw=.5)
 
-ci_lower, ci_upper = np.percentile(
-    bootstrap_means,
-    [2.5, 97.5]
-)
 
-# Create scientific figure
-fig, ax = plt.subplots(figsize=(9, 5))
+def interval(ax, y, mean, lo, hi, color):
+    ax.errorbar(mean, y, xerr=[[mean-lo], [hi-mean]], fmt="D", ms=4,
+                capsize=3, color=color, lw=1.4)
 
-participant_indices = np.arange(len(paired_differences))
 
-ax.scatter(
-    paired_differences,
-    participant_indices,
-    color="#0072B2",
-    s=45,
-    alpha=0.85,
-    label="Individual participants"
-)
+@mpl.rc_context({"font.size": 8, "pdf.fonttype": 42, "axes.spines.top": False,
+                 "axes.spines.right": False, "axes.axisbelow": True,
+                 "axes.spines.left": False, "ytick.major.size": 0,
+                 "axes.labelcolor": INK, "axes.edgecolor": "#8294A6"})
+def figures(d, r, h):
+    panels = [("direction", "Direction", "direction_recall"),
+              ("landmark", "Landmark", "landmark_recognition")]
+    both, axes = plt.subplots(1, 2, figsize=(3.5, 2.05), layout="constrained")
+    for ax, (field, label, name) in zip(axes, panels):
+        scores(ax, d, field, label)
+        single, panel = plt.subplots(figsize=(3.5, 2.3), layout="constrained")
+        scores(panel, d, field, label)
+        save(single, name)
+    save(both, "scores")
 
-# Mean difference with bootstrap confidence interval
-ax.errorbar(
-    mean_difference,
-    9.5,
-    xerr=[
-        [mean_difference - ci_lower],
-        [ci_upper - mean_difference]
-    ],
-    fmt="D",
-    color="#D55E00",
-    markersize=9,
-    capsize=6,
-    linewidth=2.5,
-    label="Mean difference (95% CI)"
-)
+    fig, ax = plt.subplots(figsize=(3.5, 1.25), layout="constrained")
+    ax.axvline(0, color=INK, ls="--", lw=.8)
+    for y, row in enumerate(r.itertuples()):
+        interval(ax, y, row.difference_pp, row.low, row.high, COLORS["MAP"])
+    ax.set(yticks=[0, 1], yticklabels=["Directions", "Landmarks"],
+           ylim=(1.55, -.55), xlabel="MAP − TBT (percentage points)")
+    ax.margins(x=.1)
+    save(fig, "group_differences")
 
-ax.axvline(
-    x=0,
-    color="gray",
-    linestyle="--",
-    linewidth=1.5
-)
+    fig, ax = plt.subplots(figsize=(3.5, 1.85), layout="constrained")
+    x = np.sort(d.habit_delta.to_numpy())
+    ax.axvline(0, color=INK, ls="--", lw=.8)
+    ax.scatter(x, np.arange(len(x)), s=2.4, linewidths=0, color=COLORS["TBT"])
+    interval(ax, -7, *h, "#C34809")
+    ax.set(yticks=[-7], yticklabels=["Mean"], xlabel="TBT − MAP (trips in 30 days)")
+    ax.margins(y=.09)
+    save(fig, "navigation_habits")
 
-ax.set_xlabel("TBT - MAP study (trips per 30 days)")
-ax.set_ylabel("Participant index")
-ax.set_title("Self-Reported Navigation Habits: Paired Differences")
 
-ax.grid(axis="x", alpha=0.2)
-ax.set_axisbelow(True)
+if __name__ == "__main__":
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from src.analysis import compare, habits
+    from src.process_data import read_counts
 
-fig.tight_layout()
-
-png_path = FIGURES_DIR / "navigation_habits.png"
-pdf_path = FIGURES_DIR / "navigation_habits.pdf"
-
-fig.savefig(png_path, dpi=300, bbox_inches="tight")
-fig.savefig(pdf_path, bbox_inches="tight")
-
-plt.close(fig)
-
-print("\nNavigation habits figure created successfully")
-print("Mean difference:", round(mean_difference, 2))
-print("95% CI:", round(ci_lower, 2), round(ci_upper, 2))
-print("PNG:", png_path)
-print("PDF:", pdf_path)
+    data = read_counts()
+    figures(data, compare(data), habits(data))

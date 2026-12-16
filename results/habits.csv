@@ -1,0 +1,2 @@
+mean_delta,low,high,BCa_low,BCa_high,leave_one_out_min,leave_one_out_max,positive,tied,negative
+4.8,3.38,6.2,3.42,6.2,4.57142857143,5.04081632653,39,1,10

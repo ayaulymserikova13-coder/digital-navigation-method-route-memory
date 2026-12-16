@@ -1,0 +1,12 @@
+# Evidence for the route-memory comparison
+
+The 13 DOI records in [references.bib](../paper/references.bib) were checked against publisher-deposited Crossref titles and author lists. Metadata agreement does not verify experimental results. The following comparisons use primary text. No pooled effect was estimated.
+
+| Study and source location | Sample and task | Retention timing available | Result and comparability |
+|---|---|---|---|
+| [Ishikawa et al.](https://www.sciencedirect.com/science/article/abs/pii/S0272494407000734), Abstract and Participants | 66 students, six walking routes, GPS vs paper map vs direct experience | Stops and distance during walking. Exact delay for memory tasks unverified in available excerpts | More stops and distance under GPS than maps. The abstract's larger directional errors refer to direct experience. No verified MAP vs TBT accuracy difference in pp |
+| [Ben-Elia](https://doi.org/10.1016/j.trip.2020.100280), [full text](https://www.researchgate.net/publication/347889818_An_exploratory_real-world_wayfinding_experiment_A_comparison_of_drivers%27_spatial_learning_with_a_paper_map_vs_turn-by-turn_audiovisual_route_guidance), design, landmark test, parking procedure and Table 1 | 44 drivers, 22 per group. Four three-choice roundabout sets | Testing after parking. Exact elapsed time to recognition unverified | Map error 25.00% vs guidance 55.68%, equivalent to +30.68 pp accuracy. Same direction, different guessing level, aid and travel mode |
+| [Meneghetti and Pazzaglia](https://www.mdpi.com/2076-3425/11/6/773), Participants, Procedure and Results §3.2 | 90 participants, three virtual learning conditions of 30 | Immediately after navigation, retracing followed by pointing and drawing | Group η² 0.11 for pointing and 0.37 for drawing. Retracing p = 0.17. Omnibus effects cannot be read as pairwise accuracy differences |
+| [Cheng et al.](https://doi.org/10.3389/frvir.2022.981625), §§2.5, 2.7 and 3.1 | 49 recruited, 48 analyzed, virtual cities, building recognition | After each navigation trial. No fixed two-minute interval verified | Five vs three displayed landmarks increased d′ by 0.51 (95% CI 0.30–0.72). The manipulation and signal-detection units differ from this study |
+
+Before submission, check any further timing claims against complete methods. The comparison with drivers uses error percentages converted to an accuracy contrast by subtraction. No inference about relative protocol efficacy follows from comparing these numerical gaps.
